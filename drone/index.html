@@ -571,14 +571,14 @@ refreshChoices(requested.get('site')||(coverFilter.value==='farmland'&&observerF
 </script>
 <script defer="" src="viewer-links.js?v=20261118"></script>
 <script>
-// 사용자 확인: 2026-08-24 자료 유실. 기존 조사값은 과거 기록으로 보존.
+// 사용자 확인: 2026-08-24 1회차 자료 유실.
 for (const card of document.querySelectorAll('.date-card[data-date="2026-08-24"]')) {
   if ((card.dataset.site || '김해 논') !== '김해 논') continue;
   const note = document.createElement('p');
-  note.textContent = '✕ 자료 유실 · 사용자 확인 (2026-12-03). 아래 수량과 상태는 이전 조사 기록입니다.';
+  note.textContent = '✕ 1회차 자료 유실 · 사용자 확인 (2026-12-03).';
   note.style.cssText = 'margin:0;padding:10px 14px;background:#fff0ef;color:#a12622;font-weight:700';
   card.querySelector('.card-head').after(note);
-  for (const row of card.querySelectorAll('.round-row:not(.nonexistent) > summary .round')) row.append(' ✕');
+  card.querySelector('.round-row:not(.nonexistent) > summary .round')?.append(' ✕');
 }
 </script>
 </body></html>
