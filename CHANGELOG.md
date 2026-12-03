@@ -11,6 +11,8 @@
 
 ## 2026-12-03 (목)
 
+- **13:49** · 이전 기록 · Show drone data first on research hub  
+  `index.html` (4c56a9f)
 - **13:15** · 이전 기록 · Add observer and land-cover filters to research hub  
   `assets/hub.js`, `drone/index.html`, `drone/summary.json`, `index.html` (e69d8ff)
 - **12:40** · 이전 기록 · Assign Yeongdeok observations to agricultural satellite center  
