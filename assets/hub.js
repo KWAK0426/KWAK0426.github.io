@@ -172,21 +172,33 @@ function setupDroneFilters(s) {
     const matches = group().filter((d) => site.value === 'all' || d.site === site.value);
     $('#gimhae-drone-detail').hidden = !matches.some((d) => d.original);
     const others = matches.filter((d) => !d.original);
-    $('#other-drone-datasets').innerHTML = others.map((d) => {
-      const rows = d.rounds.map((r) => `<tr><td>${r.round}${esc(d.kind)}</td><td>${r.photos == null ? '미확인' : `${num(r.photos)}장`}</td><td>${val(r.dem)}</td><td>${val(r.gps)}</td></tr>`).join('');
-      const byRound = new Map(d.rounds.map((r) => [r.round, r]));
-      const headings = ['<div class="mx-h"></div>', ...[1, 2, 3, 4, 5, 6].map((n) => `<div class="mx-h">${n}${esc(d.kind === '세트' ? '세트' : '차')}</div>`)].join('');
-      const cells = [`<div class="mx-date">${md(d.date)}<small>${esc(d.kind)}별</small></div>`, ...[1, 2, 3, 4, 5, 6].map((n) => {
-        const r = byRound.get(n);
-        if (d.round_count && n > d.round_count) return `<div class="cell none" role="gridcell" aria-label="${n}${esc(d.kind)}: 회차 없음">없음</div>`;
-        const complete = r && r.photos != null && r.dem === true && r.gps === true;
-        const partial = r && !complete && (r.photos != null || r.dem === true || r.gps === true || r.products === true);
-        const cls = complete ? 'complete' : partial ? 'partial' : 'empty';
-        const label = r?.photos == null ? (r?.products ? '산출물' : '미확인') : num(r.photos);
-        const description = `${n}${d.kind}${r?.products ? ' · 분석 산출물 확인' : ''} · Photos ${r?.photos == null ? '미확인' : num(r.photos) + '장'} · DEM ${val(r?.dem)} · GPS ${val(r?.gps)}`;
-        return `<div class="cell ${cls}" style="display:grid;place-items:center;cursor:default" role="gridcell" aria-label="${esc(description)}" title="${esc(description)}">${esc(label)}</div>`;
-      })].join('');
-      return `<section class="other-dataset"><h3>${esc(d.site)} · ${esc(d.date)} · ${esc(d.observer)}</h3><p class="mode-cap">칸 숫자 = Photos 수 · 산출물 = 분석 결과 확인</p><div class="matrix" role="grid" aria-label="${esc(d.site)} ${esc(d.date)} ${esc(d.kind)}별 자료 현황">${headings}${cells}</div><div class="legend"><span><i style="background:var(--st-complete)"></i>Photos·DEM·GPS 있음</span><span><i style="background:var(--st-partial)"></i>일부 확인</span><span><i style="background:var(--st-empty)"></i>미확인</span></div><p>${esc(d.note)}</p><details><summary>회차별 상세</summary><table><thead><tr><th>${esc(d.kind)}</th><th>Photos</th><th>DEM</th><th>GPS</th></tr></thead><tbody>${rows}</tbody></table></details></section>`;
+    const sites = new Map();
+    for (const d of others) {
+      const key = JSON.stringify([d.site, d.observer]);
+      if (!sites.has(key)) sites.set(key, []);
+      sites.get(key).push(d);
+    }
+    $('#other-drone-datasets').innerHTML = [...sites.values()].map((dates) => {
+      dates.sort((a, b) => a.date.localeCompare(b.date));
+      const headings = ['<div class="mx-h"></div>', ...[1, 2, 3, 4, 5, 6].map((n) => `<div class="mx-h">${n}차</div>`)].join('');
+      const cells = dates.map((d) => {
+        const byRound = new Map(d.rounds.map((r) => [r.round, r]));
+        return [`<div class="mx-date">${md(d.date)}<small>${esc(d.date.slice(0, 4))}</small></div>`, ...[1, 2, 3, 4, 5, 6].map((n) => {
+          const r = byRound.get(n);
+          if (d.round_count && n > d.round_count) return `<div class="cell none" role="gridcell" aria-label="${n}${esc(d.kind)}: 회차 없음">없음</div>`;
+          const complete = r && r.photos != null && r.dem === true && r.gps === true;
+          const partial = r && !complete && (r.photos != null || r.dem === true || r.gps === true || r.products === true);
+          const cls = complete ? 'complete' : partial ? 'partial' : 'empty';
+          const label = r?.photos == null ? (r?.products ? '산출물' : '미확인') : num(r.photos);
+          const description = `${d.date} ${n}${d.kind}${r?.products ? ' · 분석 산출물 확인' : ''} · Photos ${r?.photos == null ? '미확인' : num(r.photos) + '장'} · DEM ${val(r?.dem)} · GPS ${val(r?.gps)}`;
+          return `<div class="cell ${cls}" style="display:grid;place-items:center;cursor:default" role="gridcell" aria-label="${esc(description)}" title="${esc(description)}">${esc(label)}</div>`;
+        })].join('');
+      }).join('');
+      const details = dates.map((d) => {
+        const rows = d.rounds.map((r) => `<tr><td>${r.round}${esc(d.kind)}</td><td>${r.photos == null ? '미확인' : `${num(r.photos)}장`}</td><td>${val(r.dem)}</td><td>${val(r.gps)}</td></tr>`).join('');
+        return `<details><summary>${esc(d.date)} 회차별 상세</summary><p>${esc(d.note)}</p><table><thead><tr><th>${esc(d.kind)}</th><th>Photos</th><th>DEM</th><th>GPS</th></tr></thead><tbody>${rows}</tbody></table></details>`;
+      }).join('');
+      return `<section class="other-dataset"><h3>${esc(dates[0].site)} · ${esc(dates[0].observer)}</h3><p class="mode-cap">칸 숫자 = Photos 수 · 산출물 = 분석 결과 확인</p><div class="matrix" role="grid" aria-label="${esc(dates[0].site)} 날짜·회차별 자료 현황">${headings}${cells}</div><div class="legend"><span><i style="background:var(--st-complete)"></i>Photos·DEM·GPS 있음</span><span><i style="background:var(--st-partial)"></i>일부 확인</span><span><i style="background:var(--st-empty)"></i>미확인</span><span><i class="cell none" style="height:11px;border-radius:3px"></i>회차 없음</span></div>${details}</section>`;
     }).join('') || (matches.length ? '' : `<p class="drone-empty">관측 날짜와 회차 수가 아직 확인되지 않았습니다.</p><div class="matrix" role="grid" aria-label="관측 날짜 및 회차 미확인"><div class="mx-h"></div>${[1,2,3,4,5,6].map(n => `<div class="mx-h">${n}차</div>`).join('')}<div class="mx-date">날짜<small>미확인</small></div>${[1,2,3,4,5,6].map(() => '<div class="cell empty" style="display:grid;place-items:center;cursor:default">미확인</div>').join('')}</div>`);
     const hash = new URLSearchParams({ cover: cover.value, observer: observer.value, site: site.value });
     $('#drone-detail-link').href = `${DRONE}#${hash}`;
