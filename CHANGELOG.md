@@ -11,6 +11,8 @@
 
 ## 2026-12-03 (목)
 
+- **17:15** · 이전 기록 · Add forest observation status to shared grids  
+  `assets/hub.js`, `drone/index.html`, `drone/summary.json`, `index.html` (b50364e)
 - **17:11** · 이전 기록 · Merge August 24 observations under Busan Gangseo site  
   `assets/hub.js`, `drone/index.html`, `drone/summary.json`, `index.html` (c53dc41)
 - **17:03** · 이전 기록 · Refresh hub grid assets  

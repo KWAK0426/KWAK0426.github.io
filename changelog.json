@@ -2,6 +2,20 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "b50364e",
+   "time": "2026-12-03 17:15",
+   "date": "2026-12-03",
+   "weekday": "목",
+   "pc": "이전 기록",
+   "title": "Add forest observation status to shared grids",
+   "files": [
+    "assets/hub.js",
+    "drone/index.html",
+    "drone/summary.json",
+    "index.html"
+   ]
+  },
+  {
    "sha": "c53dc41",
    "time": "2026-12-03 17:11",
    "date": "2026-12-03",
@@ -385,19 +399,6 @@
     "drone/viewer/rgb_1m/2026-07-31-R3-MS-RGB-1m.webp",
     "drone/viewer/rgb_1m/2026-07-31-R4-MS-RGB-1m.webp",
     "drone/viewer/rgb_1m/2026-07-31-R5-MS-RGB-1m.webp"
-   ]
-  },
-  {
-   "sha": "5158b68",
-   "time": "2026-10-29 09:31",
-   "date": "2026-10-29",
-   "weekday": "목",
-   "pc": "이전 기록",
-   "title": "6월 30일 RGB 대체 영상을 승인 시안과 일치",
-   "files": [
-    "drone/viewer/app.js",
-    "drone/viewer/index.html",
-    "drone/viewer/rgb_1m/2026-06-30-R1-MS-RGB-1m.webp"
    ]
   }
  ]
