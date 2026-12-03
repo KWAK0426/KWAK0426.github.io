@@ -1590,7 +1590,8 @@
           "dem": null,
           "gps": true
         }
-      ]
+      ],
+      "round_count": 6
     },
     {
       "cover": "forest",
@@ -1598,8 +1599,20 @@
       "site": "금정산 북문",
       "date": "2026-06-12",
       "kind": "회차",
-      "note": "3회차 1m 모자이크와 임상별 관측 반사도 CSV 확인. Photos 수·DEM·GPS와 반사도 배율은 별도 확인 필요.",
+      "note": "관측 기록상 총 3회차. 3회차 1m 모자이크와 임상별 관측 반사도 CSV 확인. Photos 수·DEM·GPS와 반사도 배율은 별도 확인 필요.",
       "rounds": [
+        {
+          "round": 1,
+          "photos": null,
+          "dem": null,
+          "gps": null
+        },
+        {
+          "round": 2,
+          "photos": null,
+          "dem": null,
+          "gps": null
+        },
         {
           "round": 3,
           "photos": null,
@@ -1607,7 +1620,8 @@
           "gps": null,
           "products": true
         }
-      ]
+      ],
+      "round_count": 3
     },
     {
       "cover": "forest",
@@ -1637,6 +1651,54 @@
           "dem": null,
           "gps": null,
           "products": true
+        }
+      ],
+      "round_count": 3
+    },
+    {
+      "cover": "upland",
+      "observer": "부산대",
+      "site": "김해 밭",
+      "date": "2026-05-15",
+      "kind": "회차",
+      "round_count": 6,
+      "note": "관측 기록: 김해 밭 · 6회차 · 전체 관측 09:30~15:20. Photos·DEM·GPS와 회차별 시간은 미확인.",
+      "rounds": [
+        {
+          "round": 1,
+          "photos": null,
+          "dem": null,
+          "gps": null
+        },
+        {
+          "round": 2,
+          "photos": null,
+          "dem": null,
+          "gps": null
+        },
+        {
+          "round": 3,
+          "photos": null,
+          "dem": null,
+          "gps": null
+        },
+        {
+          "round": 4,
+          "photos": null,
+          "dem": null,
+          "gps": null
+        },
+        {
+          "round": 5,
+          "photos": null,
+          "dem": null,
+          "gps": null
+        },
+        {
+          "round": 6,
+          "photos": null,
+          "dem": null,
+          "gps": null
         }
       ]
     }

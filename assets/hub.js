@@ -178,6 +178,7 @@ function setupDroneFilters(s) {
       const headings = ['<div class="mx-h"></div>', ...[1, 2, 3, 4, 5, 6].map((n) => `<div class="mx-h">${n}${esc(d.kind === '세트' ? '세트' : '차')}</div>`)].join('');
       const cells = [`<div class="mx-date">${md(d.date)}<small>${esc(d.kind)}별</small></div>`, ...[1, 2, 3, 4, 5, 6].map((n) => {
         const r = byRound.get(n);
+        if (d.round_count && n > d.round_count) return `<div class="cell none" role="gridcell" aria-label="${n}${esc(d.kind)}: 회차 없음">없음</div>`;
         const complete = r && r.photos != null && r.dem === true && r.gps === true;
         const partial = r && !complete && (r.photos != null || r.dem === true || r.gps === true || r.products === true);
         const cls = complete ? 'complete' : partial ? 'partial' : 'empty';
@@ -186,7 +187,7 @@ function setupDroneFilters(s) {
         return `<div class="cell ${cls}" style="display:grid;place-items:center;cursor:default" role="gridcell" aria-label="${esc(description)}" title="${esc(description)}">${esc(label)}</div>`;
       })].join('');
       return `<section class="other-dataset"><h3>${esc(d.site)} · ${esc(d.date)} · ${esc(d.observer)}</h3><p class="mode-cap">칸 숫자 = Photos 수 · 산출물 = 분석 결과 확인</p><div class="matrix" role="grid" aria-label="${esc(d.site)} ${esc(d.date)} ${esc(d.kind)}별 자료 현황">${headings}${cells}</div><div class="legend"><span><i style="background:var(--st-complete)"></i>Photos·DEM·GPS 있음</span><span><i style="background:var(--st-partial)"></i>일부 확인</span><span><i style="background:var(--st-empty)"></i>미확인</span></div><p>${esc(d.note)}</p><details><summary>회차별 상세</summary><table><thead><tr><th>${esc(d.kind)}</th><th>Photos</th><th>DEM</th><th>GPS</th></tr></thead><tbody>${rows}</tbody></table></details></section>`;
-    }).join('') || (matches.length ? '' : '<p class="drone-empty">선택한 조건의 관측자료가 아직 등록되지 않았습니다.</p>');
+    }).join('') || (matches.length ? '' : `<p class="drone-empty">관측 날짜와 회차 수가 아직 확인되지 않았습니다.</p><div class="matrix" role="grid" aria-label="관측 날짜 및 회차 미확인"><div class="mx-h"></div>${[1,2,3,4,5,6].map(n => `<div class="mx-h">${n}차</div>`).join('')}<div class="mx-date">날짜<small>미확인</small></div>${[1,2,3,4,5,6].map(() => '<div class="cell empty" style="display:grid;place-items:center;cursor:default">미확인</div>').join('')}</div>`);
     const hash = new URLSearchParams({ cover: cover.value, observer: observer.value, site: site.value });
     $('#drone-detail-link').href = `${DRONE}#${hash}`;
   }
