@@ -2,6 +2,18 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "045d755",
+   "time": "2026-12-03 17:24",
+   "date": "2026-12-03",
+   "weekday": "목",
+   "pc": "이전 기록",
+   "title": "Group observation dates by location in the hub",
+   "files": [
+    "assets/hub.js",
+    "index.html"
+   ]
+  },
+  {
    "sha": "33b25e5",
    "time": "2026-12-03 17:18",
    "date": "2026-12-03",
@@ -385,18 +397,6 @@
     "drone/viewer/bands/2026-06-30-R1-B10-p05p95.webp",
     "drone/viewer/bands/2026-06-30-R1-RE-RGB-preview.webp",
     "drone/viewer/catalog.json"
-   ]
-  },
-  {
-   "sha": "3ff2a3e",
-   "time": "2026-10-29 09:46",
-   "date": "2026-10-29",
-   "weekday": "목",
-   "pc": "이전 기록",
-   "title": "RGB 대체 영상 표시 격자 안내 수정",
-   "files": [
-    "drone/viewer/app.js",
-    "drone/viewer/index.html"
    ]
   }
  ]
