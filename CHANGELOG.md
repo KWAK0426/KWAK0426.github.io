@@ -9,6 +9,11 @@
 | 이전 기록 | 기록 규칙 전 커밋 |
 
 
+## 2026-12-03 (목)
+
+- **12:35** · 이전 기록 · Update drone dashboard filters and verified photo inventories  
+  `drone/index.html` (474eaf1)
+
 ## 2026-11-18 (수)
 
 - **14:06** · 이전 기록 · Show separately verified RGB capture times  
