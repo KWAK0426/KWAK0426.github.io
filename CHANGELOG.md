@@ -11,6 +11,8 @@
 
 ## 2026-12-03 (목)
 
+- **17:03** · 이전 기록 · Show all observation sites in round grids  
+  `assets/hub.js` (c5d4a01)
 - **16:50** · 이전 기록 · Update Yeongdeok and Busan farmland observations  
   `drone/index.html`, `drone/summary.json` (2ead30e)
 - **15:41** · 연코 · NBAR 관측 일정과 회차 연결  
