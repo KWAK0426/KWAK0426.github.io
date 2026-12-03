@@ -11,6 +11,8 @@
 
 ## 2026-12-03 (목)
 
+- **17:18** · 이전 기록 · Add observed field rounds and unknown cover placeholders  
+  `assets/hub.js`, `drone/index.html`, `drone/summary.json`, `index.html` (33b25e5)
 - **17:15** · 이전 기록 · Add forest observation status to shared grids  
   `assets/hub.js`, `drone/index.html`, `drone/summary.json`, `index.html` (b50364e)
 - **17:11** · 이전 기록 · Merge August 24 observations under Busan Gangseo site  
