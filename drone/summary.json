@@ -1521,7 +1521,8 @@
     "bare": "나지",
     "tidal": "갯벌",
     "coast": "연안",
-    "other": "기타"
+    "other": "기타",
+    "unknown": "피복 미확인"
   },
   "additional_datasets": [
     {
@@ -1699,6 +1700,166 @@
           "photos": null,
           "dem": null,
           "gps": null
+        }
+      ]
+    },
+    {
+      "cover": "unknown",
+      "observer": "농업위성센터",
+      "site": "청주",
+      "date": "2026-07-13",
+      "kind": "세트",
+      "note": "드라이브 백업에서 세트별 P1 또는 RedP 원자료 폴더 확인. 전체 회차 수·각 세트 완전성 및 Photos·DEM·GPS는 미확인.",
+      "rounds": [
+        {
+          "round": 1,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "raw": true
+        },
+        {
+          "round": 2,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "raw": true
+        },
+        {
+          "round": 3,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "raw": true
+        },
+        {
+          "round": 4,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "raw": true
+        },
+        {
+          "round": 5,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "raw": true
+        }
+      ]
+    },
+    {
+      "cover": "unknown",
+      "observer": "농업위성센터",
+      "site": "영덕",
+      "date": "2026-07-14",
+      "kind": "세트",
+      "note": "날짜 단위 분할 압축 백업 확인. 압축 내부의 회차 구성 및 Photos·DEM·GPS는 미확인.",
+      "rounds": []
+    },
+    {
+      "cover": "unknown",
+      "observer": "농업위성센터",
+      "site": "익산",
+      "date": "2026-07-31",
+      "kind": "세트",
+      "note": "날짜 단위 분할 압축 백업 확인. 압축 내부의 회차 구성 및 Photos·DEM·GPS는 미확인.",
+      "rounds": []
+    },
+    {
+      "cover": "unknown",
+      "observer": "농업위성센터",
+      "site": "청주",
+      "date": "2026-08-27",
+      "kind": "세트",
+      "note": "드라이브에서 RedP 1~5세트 분할 압축 확인. 전체 회차 수, 압축 완전성 및 Photos·DEM·GPS는 미확인.",
+      "rounds": [
+        {
+          "round": 1,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "raw": true
+        },
+        {
+          "round": 2,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "raw": true
+        },
+        {
+          "round": 3,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "raw": true
+        },
+        {
+          "round": 4,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "raw": true
+        },
+        {
+          "round": 5,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "raw": true
+        }
+      ]
+    },
+    {
+      "cover": "unknown",
+      "observer": "농업위성센터",
+      "site": "익산",
+      "date": "2026-09-22",
+      "kind": "세트",
+      "note": "드라이브에서 RedP 1~6세트 분할 압축 확인. 전체 회차 수, 압축 완전성 및 Photos·DEM·GPS는 미확인.",
+      "rounds": [
+        {
+          "round": 1,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "raw": true
+        },
+        {
+          "round": 2,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "raw": true
+        },
+        {
+          "round": 3,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "raw": true
+        },
+        {
+          "round": 4,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "raw": true
+        },
+        {
+          "round": 5,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "raw": true
+        },
+        {
+          "round": 6,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "raw": true
         }
       ]
     }
