@@ -174,7 +174,18 @@ function setupDroneFilters(s) {
     const others = matches.filter((d) => !d.original);
     $('#other-drone-datasets').innerHTML = others.map((d) => {
       const rows = d.rounds.map((r) => `<tr><td>${r.round}${esc(d.kind)}</td><td>${r.photos == null ? '미확인' : `${num(r.photos)}장`}</td><td>${val(r.dem)}</td><td>${val(r.gps)}</td></tr>`).join('');
-      return `<section class="other-dataset"><h3>${esc(d.site)} · ${esc(d.date)} · ${esc(d.observer)}</h3><p>${esc(d.note)}</p><table><thead><tr><th>${esc(d.kind)}</th><th>Photos</th><th>DEM</th><th>GPS</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+      const byRound = new Map(d.rounds.map((r) => [r.round, r]));
+      const headings = ['<div class="mx-h"></div>', ...[1, 2, 3, 4, 5, 6].map((n) => `<div class="mx-h">${n}${esc(d.kind === '세트' ? '세트' : '차')}</div>`)].join('');
+      const cells = [`<div class="mx-date">${md(d.date)}<small>${esc(d.kind)}별</small></div>`, ...[1, 2, 3, 4, 5, 6].map((n) => {
+        const r = byRound.get(n);
+        const complete = r && r.photos != null && r.dem === true && r.gps === true;
+        const partial = r && !complete && (r.photos != null || r.dem === true || r.gps === true);
+        const cls = complete ? 'complete' : partial ? 'partial' : 'empty';
+        const label = r?.photos == null ? '미확인' : num(r.photos);
+        const description = `${n}${d.kind} · Photos ${r?.photos == null ? '미확인' : num(r.photos) + '장'} · DEM ${val(r?.dem)} · GPS ${val(r?.gps)}`;
+        return `<div class="cell ${cls}" style="display:grid;place-items:center;cursor:default" role="gridcell" aria-label="${esc(description)}" title="${esc(description)}">${esc(label)}</div>`;
+      })].join('');
+      return `<section class="other-dataset"><h3>${esc(d.site)} · ${esc(d.date)} · ${esc(d.observer)}</h3><p class="mode-cap">패널 반사도 Photos 기준 · 칸 숫자 = Photos 수</p><div class="matrix" role="grid" aria-label="${esc(d.site)} ${esc(d.date)} ${esc(d.kind)}별 자료 현황">${headings}${cells}</div><div class="legend"><span><i style="background:var(--st-complete)"></i>Photos·DEM·GPS 있음</span><span><i style="background:var(--st-partial)"></i>일부 확인</span><span><i style="background:var(--st-empty)"></i>미확인</span></div><p>${esc(d.note)}</p><details><summary>회차별 상세</summary><table><thead><tr><th>${esc(d.kind)}</th><th>Photos</th><th>DEM</th><th>GPS</th></tr></thead><tbody>${rows}</tbody></table></details></section>`;
     }).join('') || (matches.length ? '' : '<p class="drone-empty">선택한 조건의 관측자료가 아직 등록되지 않았습니다.</p>');
     const hash = new URLSearchParams({ cover: cover.value, observer: observer.value, site: site.value });
     $('#drone-detail-link').href = `${DRONE}#${hash}`;
