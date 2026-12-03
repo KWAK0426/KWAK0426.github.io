@@ -102,7 +102,7 @@ function renderBoard(b) {
 }
 
 // ---- 드론 데이터 ---------------------------------------------------------------
-// 현황판 아래 모자이크 뷰어(drone/viewer/catalog.json)에서 김해 논 회차 항목을 찾는다: project "gimhae-paddy" + date + round
+// 현황판 아래 모자이크 뷰어(drone/viewer/catalog.json)에서 부산 강서구 논 회차 항목을 찾는다: project "gimhae-paddy" + date + round
 // 광학(RGB)·다분광(RE) 중 하나라도 있으면 그 칸을 누를 수 있다. PC가 매일 05:00 Drive를 확인해 목록을 갱신한다.
 const MOSAIC = `${DRONE}viewer/`;
 async function loadMosaics() {
@@ -164,7 +164,7 @@ function renderDrone(s) {
 
 function setupDroneFilters(s) {
   const cover = $('#hub-cover'), observer = $('#hub-observer'), site = $('#hub-site');
-  const gimhae = { cover: 'farmland', observer: '부산대', site: '김해 논', original: true };
+  const gimhae = { cover: 'farmland', observer: '부산대', site: '부산 강서구 논', original: true };
   const datasets = [gimhae, ...(s.additional_datasets ?? [])];
   const group = () => datasets.filter((d) => d.cover === cover.value && (observer.value === 'all' || d.observer === observer.value));
   const val = (v) => v == null ? '미확인' : v ? '있음' : '미발견';
@@ -200,7 +200,7 @@ function setupDroneFilters(s) {
   cover.addEventListener('change', () => { observer.value = 'all'; sites(); });
   observer.addEventListener('change', () => sites());
   site.addEventListener('change', render);
-  sites('김해 논');
+  sites('부산 강서구 논');
 }
 
 // ---- 회차 행렬: 패널/타프 반사도 전환. 회차 구성(1~6차, 초과 칸 없음)은 두 모드가 같다 ----
@@ -332,7 +332,7 @@ function renderHero() {
     const week = b.items.filter((it) => !it.task && diffDays(today, it.date) <= 7).length;
     parts.push(`이번 주 일정 <b>${week}건</b>`);
   }
-  if (s) parts.push(`김해 논 드론 관측 <b>${s.totals.rounds}회차</b> 중 3종 자료 <b>${s.totals.complete}회차</b>`);
+  if (s) parts.push(`부산 강서구 논 드론 관측 <b>${s.totals.rounds}회차</b> 중 3종 자료 <b>${s.totals.complete}회차</b>`);
   $('#hero-sum').innerHTML = parts.length ? parts.join(' · ') + '.' : '현황 자료를 불러오지 못했습니다.';
   if (b?.owner) {
     $('#owner').textContent = `${b.owner} · 연구 현황`;
@@ -386,7 +386,7 @@ function renderTimeline() {
     el.addEventListener('pointerleave', hideTip);
     el.addEventListener('blur', hideTip);
   });
-  $('#timeline-legend').innerHTML = '<span><i style="background:var(--drone);border-radius:50%"></i>김해 논 드론 관측일 (크기 = 회차 수)</span>'
+  $('#timeline-legend').innerHTML = '<span><i style="background:var(--drone);border-radius:50%"></i>부산 강서구 논 드론 관측일 (크기 = 회차 수)</span>'
     + (events.length ? '<span><i style="background:var(--accent)"></i>게시판 일정</span>' : '<span class="muted">게시판 일정 없음</span>');
 }
 
