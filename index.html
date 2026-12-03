@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/hub.css?v=5">
 <style>
+#drone{margin-top:24px}.grid{grid-template-columns:minmax(0,1fr)}
 .drone-filters{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}.drone-filters label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600}.drone-filters select{min-width:120px;max-width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:4px;background:var(--surface,#fff);color:inherit}.other-dataset{padding:12px 0;border-top:1px solid var(--line);font-size:14px}.other-dataset h3{margin:0 0 6px}.other-dataset table{width:100%;border-collapse:collapse}.other-dataset th,.other-dataset td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}.other-dataset p{margin:6px 0;line-height:1.5}.drone-empty{padding:16px 0;color:var(--muted)}
 </style>
 <script>try{const t=localStorage.getItem('hub-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -23,8 +24,8 @@
       <span class="brand-text"><b id="owner">연구 현황</b><small>일정 · 데이터 처리 통합</small></span>
     </a>
     <nav class="nav" aria-label="바로가기">
-      <a href="#schedule">일정·업무</a>
       <a href="#drone">드론 데이터</a>
+      <a href="#schedule">일정·업무</a>
       <a href="#timeline">타임라인</a>
     </nav>
     <button type="button" class="theme-btn" id="theme-btn" aria-label="화면 밝기 전환" title="밝게/어둡게"><span aria-hidden="true">◐</span></button>
@@ -32,37 +33,6 @@
 </header>
 
 <main class="wrap">
-  <section class="hero" aria-labelledby="today-title">
-    <p class="eyebrow" id="today-date">&nbsp;</p>
-    <h1 id="today-title">오늘의 현황</h1>
-    <p class="hero-sum" id="hero-sum">불러오는 중…</p>
-    <div class="sources" id="sources"></div>
-  </section>
-
-  <nav class="pages" id="pages" aria-label="페이지"></nav>
-
-  <div class="grid">
-    <div class="col">
-    <section class="panel" id="schedule" aria-labelledby="schedule-title">
-      <header class="panel-head">
-        <div>
-          <p class="kicker k-board">일정 관리</p>
-          <h2 id="schedule-title">일정 · 업무</h2>
-        </div>
-        <a class="open-btn" id="board-link" href="/work-board/">업무 게시판 열기 <span aria-hidden="true">↗</span></a>
-      </header>
-      <div class="tiles four" id="board-tiles"><div class="skeleton"></div></div>
-      <div class="subhead"><h3>다가오는 일정 · 마감</h3><span class="muted small" id="upcoming-range">14일 이내</span></div>
-      <ol class="agenda" id="agenda"><li class="skeleton"></li></ol>
-      <div class="projects" id="projects"></div>
-    </section>
-
-    <section class="panel" aria-labelledby="links-title">
-      <header class="panel-head compact"><h2 id="links-title">바로가기</h2></header>
-      <div class="links" id="links"></div>
-    </section>
-    </div>
-
     <section class="panel" id="drone" aria-labelledby="drone-title">
       <header class="panel-head">
         <div>
@@ -95,6 +65,38 @@
       </div>
       <div id="other-drone-datasets" aria-live="polite"></div>
     </section>
+  <section class="hero" aria-labelledby="today-title">
+    <p class="eyebrow" id="today-date">&nbsp;</p>
+    <h1 id="today-title">오늘의 현황</h1>
+    <p class="hero-sum" id="hero-sum">불러오는 중…</p>
+    <div class="sources" id="sources"></div>
+  </section>
+
+  <nav class="pages" id="pages" aria-label="페이지"></nav>
+
+  <div class="grid">
+    <div class="col">
+    <section class="panel" id="schedule" aria-labelledby="schedule-title">
+      <header class="panel-head">
+        <div>
+          <p class="kicker k-board">일정 관리</p>
+          <h2 id="schedule-title">일정 · 업무</h2>
+        </div>
+        <a class="open-btn" id="board-link" href="/work-board/">업무 게시판 열기 <span aria-hidden="true">↗</span></a>
+      </header>
+      <div class="tiles four" id="board-tiles"><div class="skeleton"></div></div>
+      <div class="subhead"><h3>다가오는 일정 · 마감</h3><span class="muted small" id="upcoming-range">14일 이내</span></div>
+      <ol class="agenda" id="agenda"><li class="skeleton"></li></ol>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="links-title">
+      <header class="panel-head compact"><h2 id="links-title">바로가기</h2></header>
+      <div class="links" id="links"></div>
+    </section>
+    </div>
+
+
   </div>
 
   <section class="panel wide" id="timeline" aria-labelledby="timeline-title">
@@ -126,6 +128,8 @@
 <div class="tip" id="tip" role="tooltip" hidden></div>
 </body>
 </html>
+
+
 
 
 
