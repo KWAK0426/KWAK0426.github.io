@@ -1591,6 +1591,54 @@
           "gps": true
         }
       ]
+    },
+    {
+      "cover": "forest",
+      "observer": "부산대",
+      "site": "금정산 북문",
+      "date": "2026-06-12",
+      "kind": "회차",
+      "note": "3회차 1m 모자이크와 임상별 관측 반사도 CSV 확인. Photos 수·DEM·GPS와 반사도 배율은 별도 확인 필요.",
+      "rounds": [
+        {
+          "round": 3,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "products": true
+        }
+      ]
+    },
+    {
+      "cover": "forest",
+      "observer": "부산대",
+      "site": "금정산 북문",
+      "date": "2026-11-11",
+      "kind": "세트",
+      "note": "1~3세트 1m 모자이크·임상별 관측 반사도 CSV와 모델 자료 확인. 전달용 그림은 일부 미완성. Photos 수·DEM·GPS는 별도 확인 필요.",
+      "rounds": [
+        {
+          "round": 1,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "products": true
+        },
+        {
+          "round": 2,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "products": true
+        },
+        {
+          "round": 3,
+          "photos": null,
+          "dem": null,
+          "gps": null,
+          "products": true
+        }
+      ]
     }
   ],
   "update_history": [

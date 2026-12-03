@@ -179,13 +179,13 @@ function setupDroneFilters(s) {
       const cells = [`<div class="mx-date">${md(d.date)}<small>${esc(d.kind)}별</small></div>`, ...[1, 2, 3, 4, 5, 6].map((n) => {
         const r = byRound.get(n);
         const complete = r && r.photos != null && r.dem === true && r.gps === true;
-        const partial = r && !complete && (r.photos != null || r.dem === true || r.gps === true);
+        const partial = r && !complete && (r.photos != null || r.dem === true || r.gps === true || r.products === true);
         const cls = complete ? 'complete' : partial ? 'partial' : 'empty';
-        const label = r?.photos == null ? '미확인' : num(r.photos);
-        const description = `${n}${d.kind} · Photos ${r?.photos == null ? '미확인' : num(r.photos) + '장'} · DEM ${val(r?.dem)} · GPS ${val(r?.gps)}`;
+        const label = r?.photos == null ? (r?.products ? '산출물' : '미확인') : num(r.photos);
+        const description = `${n}${d.kind}${r?.products ? ' · 분석 산출물 확인' : ''} · Photos ${r?.photos == null ? '미확인' : num(r.photos) + '장'} · DEM ${val(r?.dem)} · GPS ${val(r?.gps)}`;
         return `<div class="cell ${cls}" style="display:grid;place-items:center;cursor:default" role="gridcell" aria-label="${esc(description)}" title="${esc(description)}">${esc(label)}</div>`;
       })].join('');
-      return `<section class="other-dataset"><h3>${esc(d.site)} · ${esc(d.date)} · ${esc(d.observer)}</h3><p class="mode-cap">패널 반사도 Photos 기준 · 칸 숫자 = Photos 수</p><div class="matrix" role="grid" aria-label="${esc(d.site)} ${esc(d.date)} ${esc(d.kind)}별 자료 현황">${headings}${cells}</div><div class="legend"><span><i style="background:var(--st-complete)"></i>Photos·DEM·GPS 있음</span><span><i style="background:var(--st-partial)"></i>일부 확인</span><span><i style="background:var(--st-empty)"></i>미확인</span></div><p>${esc(d.note)}</p><details><summary>회차별 상세</summary><table><thead><tr><th>${esc(d.kind)}</th><th>Photos</th><th>DEM</th><th>GPS</th></tr></thead><tbody>${rows}</tbody></table></details></section>`;
+      return `<section class="other-dataset"><h3>${esc(d.site)} · ${esc(d.date)} · ${esc(d.observer)}</h3><p class="mode-cap">칸 숫자 = Photos 수 · 산출물 = 분석 결과 확인</p><div class="matrix" role="grid" aria-label="${esc(d.site)} ${esc(d.date)} ${esc(d.kind)}별 자료 현황">${headings}${cells}</div><div class="legend"><span><i style="background:var(--st-complete)"></i>Photos·DEM·GPS 있음</span><span><i style="background:var(--st-partial)"></i>일부 확인</span><span><i style="background:var(--st-empty)"></i>미확인</span></div><p>${esc(d.note)}</p><details><summary>회차별 상세</summary><table><thead><tr><th>${esc(d.kind)}</th><th>Photos</th><th>DEM</th><th>GPS</th></tr></thead><tbody>${rows}</tbody></table></details></section>`;
     }).join('') || (matches.length ? '' : '<p class="drone-empty">선택한 조건의 관측자료가 아직 등록되지 않았습니다.</p>');
     const hash = new URLSearchParams({ cover: cover.value, observer: observer.value, site: site.value });
     $('#drone-detail-link').href = `${DRONE}#${hash}`;
