@@ -205,6 +205,7 @@ const MODE_LEGEND = {
 const srcLabel = (k) => (k ? ` (${+k.slice(0, 2)}/${+k.slice(2)} 기록)` : '');
 
 function cellFor(r, mode) {
+  if (r.date === '2026-08-24') return { cls: 'empty', flag: false, sel: false, text: '✕', label: '자료 유실 · 사용자 확인', tip: `<b>${md(r.date)} ${r.round}차 · 자료 유실</b><span>사용자 확인. 기존 수량과 처리 상태는 과거 기록입니다.</span>` };
   if (mode === 'panel') {
     const partialRead = r.photo_label.startsWith('일부 읽기');
     return {
