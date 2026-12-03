@@ -11,6 +11,8 @@
 
 ## 2026-12-03 (목)
 
+- **17:27** · 이전 기록 · Group all site dates across observers  
+  `assets/hub.js`, `index.html` (57ecc1d)
 - **17:24** · 이전 기록 · Group observation dates by location in the hub  
   `assets/hub.js`, `index.html` (045d755)
 - **17:18** · 이전 기록 · Add observed field rounds and unknown cover placeholders  
