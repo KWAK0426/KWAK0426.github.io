@@ -2,6 +2,20 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "e69d8ff",
+   "time": "2026-12-03 13:15",
+   "date": "2026-12-03",
+   "weekday": "목",
+   "pc": "이전 기록",
+   "title": "Add observer and land-cover filters to research hub",
+   "files": [
+    "assets/hub.js",
+    "drone/index.html",
+    "drone/summary.json",
+    "index.html"
+   ]
+  },
+  {
    "sha": "6f67fd2",
    "time": "2026-12-03 12:40",
    "date": "2026-12-03",
@@ -1775,43 +1789,6 @@
     "tools/mosaic/published_views.json",
     "tools/mosaic/test/update.test.mjs",
     "tools/mosaic/update.mjs"
-   ]
-  },
-  {
-   "sha": "57d90e4",
-   "time": "2026-10-22 17:35",
-   "date": "2026-10-22",
-   "weekday": "목",
-   "pc": "연코",
-   "title": "Add approved wavelength-ordered band views and P05/P95 colorbars",
-   "files": [
-    "drone/viewer/app.js",
-    "drone/viewer/bands/2026-10-07-R1-B01-minmax.webp",
-    "drone/viewer/bands/2026-10-07-R1-B01-p05p95.webp",
-    "drone/viewer/bands/2026-10-07-R1-B02-minmax.webp",
-    "drone/viewer/bands/2026-10-07-R1-B02-p05p95.webp",
-    "drone/viewer/bands/2026-10-07-R1-B03-minmax.webp",
-    "drone/viewer/bands/2026-10-07-R1-B03-p05p95.webp",
-    "drone/viewer/bands/2026-10-07-R1-B04-minmax.webp",
-    "drone/viewer/bands/2026-10-07-R1-B04-p05p95.webp",
-    "drone/viewer/bands/2026-10-07-R1-B05-minmax.webp",
-    "drone/viewer/bands/2026-10-07-R1-B05-p05p95.webp",
-    "drone/viewer/bands/2026-10-07-R1-B06-minmax.webp",
-    "drone/viewer/bands/2026-10-07-R1-B06-p05p95.webp",
-    "drone/viewer/bands/2026-10-07-R1-B07-minmax.webp",
-    "drone/viewer/bands/2026-10-07-R1-B07-p05p95.webp",
-    "drone/viewer/bands/2026-10-07-R1-B08-minmax.webp",
-    "drone/viewer/bands/2026-10-07-R1-B08-p05p95.webp",
-    "drone/viewer/bands/2026-10-07-R1-B09-minmax.webp",
-    "drone/viewer/bands/2026-10-07-R1-B09-p05p95.webp",
-    "drone/viewer/bands/2026-10-07-R1-B10-minmax.webp",
-    "drone/viewer/bands/2026-10-07-R1-B10-p05p95.webp",
-    "drone/viewer/catalog.json",
-    "drone/viewer/index.html",
-    "drone/viewer/viewer.css",
-    "tools/mosaic/PUBLISHED_VIEWS.md",
-    "tools/mosaic/published_views.json",
-    "tools/mosaic/test/update.test.mjs"
    ]
   }
  ]
