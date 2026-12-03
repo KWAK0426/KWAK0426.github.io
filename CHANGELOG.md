@@ -11,6 +11,8 @@
 
 ## 2026-12-03 (목)
 
+- **12:40** · 이전 기록 · Assign Yeongdeok observations to agricultural satellite center  
+  `drone/index.html` (6f67fd2)
 - **12:36** · 이전 기록 · Add satellite center observer filter option  
   `drone/index.html` (4d74251)
 - **12:35** · 이전 기록 · Update drone dashboard filters and verified photo inventories  

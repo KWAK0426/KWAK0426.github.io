@@ -2,6 +2,17 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "6f67fd2",
+   "time": "2026-12-03 12:40",
+   "date": "2026-12-03",
+   "weekday": "목",
+   "pc": "이전 기록",
+   "title": "Assign Yeongdeok observations to agricultural satellite center",
+   "files": [
+    "drone/index.html"
+   ]
+  },
+  {
    "sha": "4d74251",
    "time": "2026-12-03 12:36",
    "date": "2026-12-03",
@@ -1801,18 +1812,6 @@
     "tools/mosaic/PUBLISHED_VIEWS.md",
     "tools/mosaic/published_views.json",
     "tools/mosaic/test/update.test.mjs"
-   ]
-  },
-  {
-   "sha": "f1b3713",
-   "time": "2026-10-22 16:33",
-   "date": "2026-10-22",
-   "weekday": "목",
-   "pc": "연코",
-   "title": "Keep mobile mosaic status clear of map controls",
-   "files": [
-    "drone/viewer/index.html",
-    "drone/viewer/viewer.css"
    ]
   }
  ]
