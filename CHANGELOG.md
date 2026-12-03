@@ -11,6 +11,8 @@
 
 ## 2026-12-03 (목)
 
+- **17:31** · 이전 기록 · Add six agricultural satellite center observation dates  
+  `assets/hub.js`, `drone/index.html`, `drone/summary.json`, `index.html` (631b5ce)
 - **17:27** · 이전 기록 · Group all site dates across observers  
   `assets/hub.js`, `index.html` (57ecc1d)
 - **17:24** · 이전 기록 · Group observation dates by location in the hub  

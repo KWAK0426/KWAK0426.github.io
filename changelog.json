@@ -2,6 +2,20 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "631b5ce",
+   "time": "2026-12-03 17:31",
+   "date": "2026-12-03",
+   "weekday": "목",
+   "pc": "이전 기록",
+   "title": "Add six agricultural satellite center observation dates",
+   "files": [
+    "assets/hub.js",
+    "drone/index.html",
+    "drone/summary.json",
+    "index.html"
+   ]
+  },
+  {
    "sha": "57ecc1d",
    "time": "2026-12-03 17:27",
    "date": "2026-12-03",
@@ -364,18 +378,6 @@
     "drone/viewer/bands/2026-06-30-R1-B10-fields-minmax.webp",
     "drone/viewer/bands/2026-06-30-R1-B10-fields-p05p95.webp",
     "drone/viewer/catalog.json",
-    "drone/viewer/index.html"
-   ]
-  },
-  {
-   "sha": "c798e2f",
-   "time": "2026-10-29 10:05",
-   "date": "2026-10-29",
-   "weekday": "목",
-   "pc": "이전 기록",
-   "title": "다분광 표시 범위 기준 안내 수정",
-   "files": [
-    "drone/viewer/app.js",
     "drone/viewer/index.html"
    ]
   }
