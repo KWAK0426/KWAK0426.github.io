@@ -11,6 +11,12 @@
 
 ## 2026-12-03 (목)
 
+- **16:50** · 이전 기록 · Update Yeongdeok and Busan farmland observations  
+  `drone/index.html`, `drone/summary.json` (2ead30e)
+- **15:41** · 연코 · NBAR 관측 일정과 회차 연결  
+  `drone/index.html` (9991f07)
+- **15:41** · 연코 · NBAR 관측 일정과 회차 연결  
+  `index.html` (861432a)
 - **15:41** · 연코 · NBAR 관측 일정 공통 표시 추가  
   `assets/nbar-schedule.js` (776cef5)
 - **15:37** · 연코 · 8월 24일 1회차만 유실 표시  
