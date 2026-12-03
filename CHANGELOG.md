@@ -11,6 +11,10 @@
 
 ## 2026-12-03 (목)
 
+- **15:34** · 연코 · 8월 24일 자료 유실 표시  
+  `drone/index.html` (3e9dbb2)
+- **15:33** · 연코 · 8월 24일 자료 유실 표시  
+  `assets/hub.js` (a83142b)
 - **13:49** · 이전 기록 · Show drone data first on research hub  
   `index.html` (4c56a9f)
 - **13:15** · 이전 기록 · Add observer and land-cover filters to research hub  
