@@ -159,6 +159,37 @@ function renderDrone(s) {
     + '</div><div class="meter-legend">'
     + TIME_STATES.map(([k, l, c]) => `<span><i style="background:var(${c})"></i>${l}<b>${s.time_counts[k] ?? 0}</b></span>`).join('') + '</div>';
   $('#drone-notes').innerHTML = s.notes.map((n) => `<li>${esc(n)}</li>`).join('');
+  setupDroneFilters(s);
+}
+
+function setupDroneFilters(s) {
+  const cover = $('#hub-cover'), observer = $('#hub-observer'), site = $('#hub-site');
+  const gimhae = { cover: 'farmland', observer: '부산대', site: '김해 논', original: true };
+  const datasets = [gimhae, ...(s.additional_datasets ?? [])];
+  const group = () => datasets.filter((d) => d.cover === cover.value && (observer.value === 'all' || d.observer === observer.value));
+  const val = (v) => v == null ? '미확인' : v ? '있음' : '미발견';
+  function render() {
+    const matches = group().filter((d) => site.value === 'all' || d.site === site.value);
+    $('#gimhae-drone-detail').hidden = !matches.some((d) => d.original);
+    const others = matches.filter((d) => !d.original);
+    $('#other-drone-datasets').innerHTML = others.map((d) => {
+      const rows = d.rounds.map((r) => `<tr><td>${r.round}${esc(d.kind)}</td><td>${r.photos == null ? '미확인' : `${num(r.photos)}장`}</td><td>${val(r.dem)}</td><td>${val(r.gps)}</td></tr>`).join('');
+      return `<section class="other-dataset"><h3>${esc(d.site)} · ${esc(d.date)} · ${esc(d.observer)}</h3><p>${esc(d.note)}</p><table><thead><tr><th>${esc(d.kind)}</th><th>Photos</th><th>DEM</th><th>GPS</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+    }).join('') || (matches.length ? '' : '<p class="drone-empty">선택한 조건의 관측자료가 아직 등록되지 않았습니다.</p>');
+    const hash = new URLSearchParams({ cover: cover.value, observer: observer.value, site: site.value });
+    $('#drone-detail-link').href = `${DRONE}#${hash}`;
+  }
+  function sites(preferred = 'all') {
+    const names = [...new Set(group().map((d) => d.site))].sort();
+    site.replaceChildren(new Option('전체 장소', 'all'), ...names.map((name) => new Option(name, name)));
+    site.value = names.includes(preferred) ? preferred : 'all';
+    site.disabled = !names.length;
+    render();
+  }
+  cover.addEventListener('change', () => { observer.value = 'all'; sites(); });
+  observer.addEventListener('change', () => sites());
+  site.addEventListener('change', render);
+  sites('김해 논');
 }
 
 // ---- 회차 행렬: 패널/타프 반사도 전환. 회차 구성(1~6차, 초과 칸 없음)은 두 모드가 같다 ----
@@ -289,7 +320,7 @@ function renderHero() {
     const week = b.items.filter((it) => !it.task && diffDays(today, it.date) <= 7).length;
     parts.push(`이번 주 일정 <b>${week}건</b>`);
   }
-  if (s) parts.push(`드론 관측 <b>${s.totals.rounds}회차</b> 중 3종 자료 <b>${s.totals.complete}회차</b>`);
+  if (s) parts.push(`김해 논 드론 관측 <b>${s.totals.rounds}회차</b> 중 3종 자료 <b>${s.totals.complete}회차</b>`);
   $('#hero-sum').innerHTML = parts.length ? parts.join(' · ') + '.' : '현황 자료를 불러오지 못했습니다.';
   if (b?.owner) {
     $('#owner').textContent = `${b.owner} · 연구 현황`;
@@ -343,7 +374,7 @@ function renderTimeline() {
     el.addEventListener('pointerleave', hideTip);
     el.addEventListener('blur', hideTip);
   });
-  $('#timeline-legend').innerHTML = '<span><i style="background:var(--drone);border-radius:50%"></i>드론 관측일 (크기 = 회차 수)</span>'
+  $('#timeline-legend').innerHTML = '<span><i style="background:var(--drone);border-radius:50%"></i>김해 논 드론 관측일 (크기 = 회차 수)</span>'
     + (events.length ? '<span><i style="background:var(--accent)"></i>게시판 일정</span>' : '<span class="muted">게시판 일정 없음</span>');
 }
 
@@ -391,4 +422,6 @@ if (board.status === 'fulfilled') { state.board = board.value; renderBoard(state
 if (drone.status === 'fulfilled') { state.drone = drone.value; renderDrone(state.drone); } else { failCard('#drone-tiles', '드론 현황 요약', drone.reason); }
 renderHero();
 renderTimeline();
+
+
 

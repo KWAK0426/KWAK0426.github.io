@@ -1,8 +1,8 @@
 {
   "format": "gimhae-drone-summary-v1",
   "title": "김해 논 드론 관측자료 현황",
-  "published_at": "2026-11-18 14:02:15 KST",
-  "published_at_iso": "2026-11-18T14:02:15+09:00",
+  "published_at": "2026-12-03 13:10:00 KST",
+  "published_at_iso": "2026-12-03T13:10:00+09:00",
   "j_checked_at": "2026-10-12 14:00:37 KST",
   "external_checked_at": "2026-10-12 14:00:40 KST",
   "dates": [
@@ -29,10 +29,10 @@
   },
   "totals": {
     "rounds": 44,
-    "photos_total": 16435,
-    "complete": 24,
+    "photos_total": 17887,
+    "complete": 26,
     "partial": 0,
-    "empty": 20
+    "empty": 18
   },
   "time_counts": {
     "기존 기록 확정": 16,
@@ -66,21 +66,21 @@
     {
       "date": "2026-05-10",
       "round": 1,
-      "state": "empty",
-      "photos": 0,
-      "photo_label": "자료 미확인",
+      "state": "complete",
+      "photos": 644,
+      "photo_label": "644",
       "additional_photos": 0,
-      "dem": false,
-      "gps": false,
+      "dem": true,
+      "gps": true,
       "mosaics": 0,
       "time_label": "12:38:15 ~ 13:23:35 (45분)",
       "time_status": "기존 기록 · 회차 대응 재확인",
       "photo_time_label": "",
       "photo_start_kst": null,
       "photo_end_kst": null,
-      "input_validation": null,
+      "input_validation": "GPS 파일명 644장 대응, DEM 확인, 별도 사본 3장 SHA-256 및 3표본 전 밴드 일부 화소 읽기 확인. 회차·시각과 보정 정확도는 미검증.",
       "round_status": "사용자 확정",
-      "calibration_status": "검토 대상 Photos 미등록",
+      "calibration_status": "보정 근거·정확도 미검증",
       "drive": [],
       "tarp": {
         "state": "notmade",
@@ -412,21 +412,21 @@
     {
       "date": "2026-07-16",
       "round": 3,
-      "state": "empty",
-      "photos": 0,
-      "photo_label": "자료 미확인",
+      "state": "complete",
+      "photos": 808,
+      "photo_label": "808",
       "additional_photos": 0,
-      "dem": false,
-      "gps": false,
+      "dem": true,
+      "gps": true,
       "mosaics": 0,
       "time_label": "12:11:41 ~ 12:41:41 (30분)",
       "time_status": "원영상 표본 · UTC 가정",
       "photo_time_label": "",
       "photo_start_kst": null,
       "photo_end_kst": null,
-      "input_validation": null,
+      "input_validation": "GPS 파일명 808장 대응, DEM 확인, 3표본 전 밴드 일부 화소 읽기 확인. 촬영시각과 보정 정확도는 미검증.",
       "round_status": "사용자 확정",
-      "calibration_status": "검토 대상 Photos 미등록",
+      "calibration_status": "보정 근거·정확도 미검증",
       "drive": [],
       "tarp": {
         "state": "unknown",
@@ -1525,70 +1525,70 @@
   },
   "additional_datasets": [
     {
-      "cover": "bare",
-      "site": "농과원 합동필드",
-      "date": "2026-06-10",
-      "classification_basis": "2026-10-17 사용자 지정: 나지",
-      "registered_at_kst": "2026-10-17",
-      "asset_record_date": "2026-10-12",
-      "time_basis": "기존 GPS 매칭 원영상 EXIF +9시간 기록. 현재 Panel Photos만의 시간 범위나 현장 관측 시작·종료 확정값이 아님.",
-      "current_disk_verified": false,
-      "panel_calibration_verified": false,
+      "cover": "farmland",
+      "observer": "농업위성센터",
+      "site": "영덕",
+      "date": "2026-08-26",
+      "kind": "세트",
+      "note": "관측자는 사용자 확인. Photos 보정 출처·배율·촬영시간은 미확인. 다른 세트의 자료 유무는 판단하지 않음.",
       "rounds": [
         {
           "round": 1,
-          "panel_photos": 659,
-          "dem_recorded": true,
-          "gps_recorded": true,
-          "image_start_kst": "09:55:57",
-          "image_end_kst": "10:06:55"
-        },
-        {
-          "round": 2,
-          "panel_photos": 634,
-          "dem_recorded": true,
-          "gps_recorded": true,
-          "image_start_kst": "10:40:37",
-          "image_end_kst": "11:09:45",
-          "time_note": "추가 촬영 포함"
+          "photos": 937,
+          "dem": true,
+          "gps": true
         },
         {
           "round": 3,
-          "panel_photos": 785,
-          "dem_recorded": true,
-          "gps_recorded": true,
-          "image_start_kst": "11:39:15",
-          "image_end_kst": "12:07:32",
-          "field_start_kst": "11:52",
-          "field_end_kst": "12:20",
-          "field_time_basis": "사용자 현장 관측 기준"
+          "photos": 938,
+          "dem": true,
+          "gps": true
+        }
+      ]
+    },
+    {
+      "cover": "bare",
+      "observer": "미확인",
+      "site": "농과원 합동필드",
+      "date": "2026-06-10",
+      "kind": "회차",
+      "note": "기존 Panel Photos 조사 기록. 촬영자와 보정 정확도는 미검증.",
+      "rounds": [
+        {
+          "round": 1,
+          "photos": 659,
+          "dem": true,
+          "gps": true
+        },
+        {
+          "round": 2,
+          "photos": 634,
+          "dem": true,
+          "gps": true
+        },
+        {
+          "round": 3,
+          "photos": 785,
+          "dem": true,
+          "gps": true
         },
         {
           "round": 4,
-          "panel_photos": 955,
-          "dem_recorded": true,
-          "gps_recorded": true,
-          "image_start_kst": "12:42:05",
-          "image_end_kst": "13:09:42",
-          "field_start_kst": "12:49",
-          "field_end_kst": "13:16",
-          "field_time_basis": "사용자 현장 관측 기준"
+          "photos": 955,
+          "dem": true,
+          "gps": true
         },
         {
           "round": 5,
-          "panel_photos": null,
-          "dem_recorded": false,
-          "gps_recorded": true,
-          "image_start_kst": "13:36:51",
-          "image_end_kst": "14:08:35"
+          "photos": null,
+          "dem": null,
+          "gps": true
         },
         {
           "round": 6,
-          "panel_photos": null,
-          "dem_recorded": false,
-          "gps_recorded": true,
-          "image_start_kst": "14:37:09",
-          "image_end_kst": "15:13:12"
+          "photos": null,
+          "dem": null,
+          "gps": true
         }
       ]
     }
@@ -1606,3 +1606,4 @@
     }
   ]
 }
+

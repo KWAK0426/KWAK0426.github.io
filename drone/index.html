@@ -562,11 +562,15 @@ document.querySelectorAll('input[name=status]').forEach(input=>input.addEventLis
 coverFilter.addEventListener('change',()=>{observerFilter.value='all';refreshChoices()});
 observerFilter.addEventListener('change',()=>refreshChoices());
 siteFilter.addEventListener('change',()=>refreshChoices(siteFilter.value));
-const requestedCover=new URLSearchParams(location.hash.slice(1)).get('cover');
+const requested=new URLSearchParams(location.hash.slice(1));
+const requestedCover=requested.get('cover');
 coverFilter.value=Object.hasOwn(coverLabels,requestedCover)?requestedCover:'farmland';
-observerFilter.value=coverFilter.value==='farmland'?'부산대':'all';
-refreshChoices(coverFilter.value==='farmland'?'김해 논':'all');
+const requestedObserver=requested.get('observer');
+observerFilter.value=[...observerFilter.options].some(o=>o.value===requestedObserver)?requestedObserver:(coverFilter.value==='farmland'?'부산대':'all');
+refreshChoices(requested.get('site')||(coverFilter.value==='farmland'&&observerFilter.value==='부산대'?'김해 논':'all'));
 </script>
 <script defer="" src="viewer-links.js?v=20261118"></script>
 </body></html>
+
+
 
