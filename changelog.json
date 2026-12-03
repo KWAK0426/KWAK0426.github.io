@@ -2,6 +2,31 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "c53dc41",
+   "time": "2026-12-03 17:11",
+   "date": "2026-12-03",
+   "weekday": "목",
+   "pc": "이전 기록",
+   "title": "Merge August 24 observations under Busan Gangseo site",
+   "files": [
+    "assets/hub.js",
+    "drone/index.html",
+    "drone/summary.json",
+    "index.html"
+   ]
+  },
+  {
+   "sha": "529a2f8",
+   "time": "2026-12-03 17:03",
+   "date": "2026-12-03",
+   "weekday": "목",
+   "pc": "이전 기록",
+   "title": "Refresh hub grid assets",
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "sha": "c5d4a01",
    "time": "2026-12-03 17:03",
    "date": "2026-12-03",
@@ -373,47 +398,6 @@
     "drone/viewer/app.js",
     "drone/viewer/index.html",
     "drone/viewer/rgb_1m/2026-06-30-R1-MS-RGB-1m.webp"
-   ]
-  },
-  {
-   "sha": "7fc6142",
-   "time": "2026-10-29 09:26",
-   "date": "2026-10-29",
-   "weekday": "목",
-   "pc": "이전 기록",
-   "title": "RGB 대체 영상 밝기 표시 및 캐시 갱신",
-   "files": [
-    "drone/viewer/app.js",
-    "drone/viewer/index.html"
-   ]
-  },
-  {
-   "sha": "0dbccee",
-   "time": "2026-10-29 09:23",
-   "date": "2026-10-29",
-   "weekday": "목",
-   "pc": "이전 기록",
-   "title": "밝기 조정한 RGB 대체 영상 적용",
-   "files": [
-    "drone/viewer/rgb_1m/2026-05-10-R3-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-05-10-R4-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-05-10-R5-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-06-30-R1-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-07-16-R1-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-07-16-R2-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-07-31-R1-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-07-31-R2-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-07-31-R3-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-07-31-R4-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-07-31-R5-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-09-08-R1-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-09-08-R2-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-09-08-R3-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-09-08-R4-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-09-23-R1-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-09-23-R2-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-09-23-R3-MS-RGB-1m.webp",
-    "drone/viewer/rgb_1m/2026-10-07-R1-MS-RGB-1m.webp"
    ]
   }
  ]

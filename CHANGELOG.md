@@ -11,6 +11,10 @@
 
 ## 2026-12-03 (목)
 
+- **17:11** · 이전 기록 · Merge August 24 observations under Busan Gangseo site  
+  `assets/hub.js`, `drone/index.html`, `drone/summary.json`, `index.html` (c53dc41)
+- **17:03** · 이전 기록 · Refresh hub grid assets  
+  `index.html` (529a2f8)
 - **17:03** · 이전 기록 · Show all observation sites in round grids  
   `assets/hub.js` (c5d4a01)
 - **16:50** · 이전 기록 · Update Yeongdeok and Busan farmland observations  
