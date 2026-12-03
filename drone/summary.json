@@ -1531,7 +1531,7 @@
       "site": "영덕",
       "date": "2026-08-26",
       "kind": "세트",
-      "note": "패널 보정·10밴드·DEM/GPS 있음·모자이크 없음은 전달받은 내용. Photos 수는 사용자 제공 1회차 938장·3회차 941장; 이전 조사 폴더는 각각 937장·938장으로 차이 재확인 필요. 보정 배율·정확도 미검증.",
+      "note": "피복 농지 · 사용자 확인. 패널 보정·10밴드·DEM/GPS 있음·모자이크 없음은 전달받은 내용. Photos 수는 사용자 제공 1회차 938장·3회차 941장; 이전 조사 폴더는 각각 937장·938장으로 차이 재확인 필요. 보정 배율·정확도 미검증.",
       "rounds": [
         {
           "round": 1,
@@ -1704,12 +1704,12 @@
       ]
     },
     {
-      "cover": "unknown",
+      "cover": "farmland",
       "observer": "농업위성센터",
       "site": "청주",
       "date": "2026-07-13",
       "kind": "세트",
-      "note": "드라이브 백업에서 세트별 P1 또는 RedP 원자료 폴더 확인. 전체 회차 수·각 세트 완전성 및 Photos·DEM·GPS는 미확인.",
+      "note": "피복 농지 · 사용자 확인. 드라이브 백업에서 세트별 P1 또는 RedP 원자료 폴더 확인. 전체 회차 수·각 세트 완전성 및 Photos·DEM·GPS는 미확인.",
       "rounds": [
         {
           "round": 1,
@@ -1749,30 +1749,30 @@
       ]
     },
     {
-      "cover": "unknown",
+      "cover": "farmland",
       "observer": "농업위성센터",
       "site": "영덕",
       "date": "2026-07-14",
       "kind": "세트",
-      "note": "날짜 단위 분할 압축 백업 확인. 압축 내부의 회차 구성 및 Photos·DEM·GPS는 미확인.",
+      "note": "피복 농지 · 사용자 확인. 날짜 단위 분할 압축 백업 확인. 압축 내부의 회차 구성 및 Photos·DEM·GPS는 미확인.",
       "rounds": []
     },
     {
-      "cover": "unknown",
+      "cover": "farmland",
       "observer": "농업위성센터",
       "site": "익산",
       "date": "2026-07-31",
       "kind": "세트",
-      "note": "날짜 단위 분할 압축 백업 확인. 압축 내부의 회차 구성 및 Photos·DEM·GPS는 미확인.",
+      "note": "피복 농지 · 사용자 확인. 날짜 단위 분할 압축 백업 확인. 압축 내부의 회차 구성 및 Photos·DEM·GPS는 미확인.",
       "rounds": []
     },
     {
-      "cover": "unknown",
+      "cover": "farmland",
       "observer": "농업위성센터",
       "site": "청주",
       "date": "2026-08-27",
       "kind": "세트",
-      "note": "드라이브에서 RedP 1~5세트 분할 압축 확인. 전체 회차 수, 압축 완전성 및 Photos·DEM·GPS는 미확인.",
+      "note": "피복 농지 · 사용자 확인. 드라이브에서 RedP 1~5세트 분할 압축 확인. 전체 회차 수, 압축 완전성 및 Photos·DEM·GPS는 미확인.",
       "rounds": [
         {
           "round": 1,
@@ -1812,12 +1812,12 @@
       ]
     },
     {
-      "cover": "unknown",
+      "cover": "farmland",
       "observer": "농업위성센터",
       "site": "익산",
       "date": "2026-09-22",
       "kind": "세트",
-      "note": "드라이브에서 RedP 1~6세트 분할 압축 확인. 전체 회차 수, 압축 완전성 및 Photos·DEM·GPS는 미확인.",
+      "note": "피복 농지 · 사용자 확인. 드라이브에서 RedP 1~6세트 분할 압축 확인. 전체 회차 수, 압축 완전성 및 Photos·DEM·GPS는 미확인.",
       "rounds": [
         {
           "round": 1,
