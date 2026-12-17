@@ -224,7 +224,7 @@ function setupDroneFilters(s) {
 // ---- 회차 행렬: 패널/타프 반사도 전환. 회차 구성(1~6차, 초과 칸 없음)은 두 모드가 같다 ----
 const MODE_CAP = {
   panel: '패널 Photos 수는 회차 상세에서 확인 · 초록 칸은 사용자 지정 정사영상 있음 · 뷰어 등록은 별도',
-  tarp: '주황: 방사보정 TIFF 확인 · 초록: 반사도 전체 생성 확인 · 지도: 타프 정사영상 확인',
+  tarp: '주황: 처리 회차 · △ 방사보정 확인 · ? 미확인 · 초록 칸: 반사도 전체 생성 확인',
 };
 const SKY_ROUNDS = { '2026-07-13': 5, '2026-07-14': 6, '2026-07-31': 6, '2026-08-26': 6, '2026-08-27': 5, '2026-09-22': 6 };
 const BACKUP_NOTES = { '2026-07-14': '날짜별 분할 압축파일 수신 확인 · 회차별 대응은 확인 중', '2026-07-31': '날짜별 분할 압축파일 수신 확인 · 회차별 대응은 확인 중', '2026-08-26': '1·3차 자료 수신 · 2·4·5·6차는 기상 문제로 자료 미수신 (사용자 확인) · 수신 여부는 다른 회차의 기상 상태를 뜻하지 않음' };
@@ -235,7 +235,7 @@ const TARP_PROCESSING = {
   '2026-07-16#1': { radiance: 5890, radianceRunComplete: true },
   '2026-07-16#2': { radiance: 8680, radianceRunComplete: true },
   '2026-07-16#3': { radiance: 9070, radianceRunComplete: true },
-  '2026-07-31#1': { radiance: 6990, radianceRunComplete: true },
+  '2026-07-31#1': { radiance: 6990, radianceRunComplete: true, saturated: true, note: '기준 영상 IMG_0645의 타프 ROI에서 일부 밴드 포화 확인. 누락 밴드는 패널 반사도로 대체할 예정이며, 적용 및 검증은 미완료.' },
   '2026-07-31#2': { radiance: 7670, radianceRunComplete: true, reflectance: 'partial', note: 'ELC TIFF 4,660개 확인. 기존 결과 오류 및 수정본 재검증 필요.' },
   '2026-07-31#3': { radiance: 7310, radianceRunComplete: true },
   '2026-07-31#4': { radiance: 5750, radianceRunComplete: true },
@@ -267,11 +267,11 @@ function cellFor(r, mode) {
   }
   const p = TARP_PROCESSING[`${r.date}#${r.round}`] || {};
   const finished = p.reflectance === 'complete';
-  const stage = finished ? '반사도 생성 확인' : p.reflectance === 'partial' ? '방사보정 확인 · 반사도 일부 생성' : p.radiance ? '방사보정 TIFF 확인 · 반사도 미확인' : '방사보정·반사도 미확인';
+  const stage = finished ? '반사도 생성 확인' : p.reflectance === 'partial' ? '방사보정 확인 · 반사도 산출물 검토 중' : p.radiance ? '방사보정 TIFF 확인 · 반사도 미확인' : '방사보정·반사도 미확인';
   return {
-    cls: finished ? 'tarp-reflectance' : p.radiance ? 'tarp-radiance' : 'empty',
-    flag: false, sel: false, text: finished ? '완료' : p.reflectance === 'partial' ? '△ 일부' : p.radiance ? '△' : '?',
-    ortho: p.ortho === true, label: stage, tip: tarpTip(r),
+    cls: finished ? 'tarp-reflectance' : p.radiance ? 'tarp-radiance' : 'tarp-pending',
+    flag: false, sel: false, text: finished ? '완료' : p.radiance ? '△' : '?',
+    ortho: p.ortho === true, saturated: p.saturated === true, label: stage + (p.saturated ? ' · 일부 밴드 포화' : ''), tip: tarpTip(r),
   };
 }
 
@@ -280,7 +280,7 @@ function tarpTip(r) {
   const p = TARP_PROCESSING[`${r.date}#${r.round}`] || {};
   const lines = [
     p.radiance ? `방사보정: TIFF ${num(p.radiance)}개 확인 · ${p.radianceRunComplete ? '선택한 처리 대상 완료 기록 (실패 0) · 대상 밖 영상 별도 확인' : '전체 완료 여부 미확인'}` : '방사보정: 미확인',
-    p.reflectance === 'complete' ? '타프 반사도: 전체 생성 확인' : p.reflectance === 'partial' ? '타프 반사도: 일부 산출물 확인 · 전체 완료 및 품질 미확인' : '타프 반사도: 미확인',
+    p.reflectance === 'complete' ? '타프 반사도: 전체 생성 확인' : p.reflectance === 'partial' ? '타프 반사도: 산출물 확인 · 전체 완료 및 품질 미확인' : '타프 반사도: 미확인',
     p.ortho === true ? '타프 정사영상: 확인' : '타프 정사영상: 미확인',
     '대조: 2026-12-17 · 파일 존재와 반사도 정확도 검증은 별개',
     t.state === 'unknown' ? '타프 Photos: 미확인 · 기록 없음 (0개 아님)' : `타프 Photos: ${num(t.photos)}장${srcLabel(t.photos_source)}`,
@@ -312,7 +312,7 @@ function renderMatrix(s, mode) {
       const tarpOrtho = mode === 'tarp' && c.ortho === true;
       const cellContent = tarpUnavailable ? '<svg class="tarp-na-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6m0-6l-6 6"/></svg>' : panelOrtho || tarpOrtho ? '<svg class="ortho-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>' : esc(c.text);
       cells.push(`<button type="button" class="cell ${c.cls}" data-key="${date}#${n}" ${tarpUnavailable ? 'disabled title="타프 미설치 · 타프 반사도 대상 아님"' : ''} aria-label="${esc(`${md(date)} ${n}차 · ${c.label}${panelOrtho ? ' · 패널 정사영상 있음, 사용자 지정' : ''}${tarpOrtho ? ' · 타프 정사영상 확인' : ''}${mosaics.length ? ' · 공통 뷰어 등록, 누르면 열림' : ''}`)}">${cellContent}`
-        + `${c.flag ? '<span class="flag" aria-hidden="true"></span>' : ''}${c.sel ? '<span class="sel" aria-hidden="true"></span>' : ''}${mosaics.length ? '<span class="mz" aria-hidden="true">↗</span>' : ''}</button>`);
+        + `${c.flag ? '<span class="flag" aria-hidden="true"></span>' : ''}${c.sel ? '<span class="sel" aria-hidden="true"></span>' : ''}${c.saturated && mode === 'tarp' ? '<span class="sat-tag" aria-hidden="true">포화</span>' : ''}${mosaics.length ? '<span class="mz" aria-hidden="true">↗</span>' : ''}</button>`);
     }
   }
   const mx = $('#matrix');
@@ -337,7 +337,7 @@ function renderMatrix(s, mode) {
   }).join('');
   $('#photos-details').innerHTML = `<summary>${mode === 'panel' ? '패널' : '타프'} Photos 상세보기</summary><div class="table-scroll"><table><thead><tr><th>날짜 · 회차</th><th>Photos</th></tr></thead><tbody>${photoRows}</tbody></table></div>`;
   $('#mode-cap').textContent = MODE_CAP[mode];
-  $('#matrix-legend').innerHTML = (mode === 'panel' ? '<span><i style="background:var(--st-complete)"></i>패널 정사영상 있음 · 사용자 지정</span>' : '<span><i class="tarp-radiance-key"></i>△ 방사보정 TIFF 확인</span><span><i class="tarp-reflectance-key"></i>완료: 반사도 전체 생성 확인</span><span>일부: 반사도 일부 생성 · 검증 필요</span><span>? 미확인</span><span>지도: 타프 정사영상 확인</span><span>⊗ 타프 미설치</span>')
+  $('#matrix-legend').innerHTML = (mode === 'panel' ? '<span><i style="background:var(--st-complete)"></i>패널 정사영상 있음 · 사용자 지정</span>' : '<span><i class="tarp-radiance-key"></i>주황: 처리 회차 · △ 방사보정 확인 · ? 미확인</span><span><i class="tarp-reflectance-key"></i>완료: 반사도 전체 생성 확인</span><span><i class="tarp-reflectance-key"></i>포화 꼬리표: 일부 밴드 포화 (완료 아님)</span><span>지도: 타프 정사영상 확인</span><span>⊗ 타프 미설치</span>')
     + (mode === 'panel' ? '<span>↗ 공통 뷰어 등록</span>' : '')
     + '<span>빈 자리 = 회차 없음</span>'
     + '<span>칸을 선택하면 Photos 등 상세 확인</span>';
@@ -396,10 +396,6 @@ function renderHero() {
   }
   if (s) parts.push(`부산 강서구 논 드론 관측 <b>${s.totals.rounds}회차</b> 중 3종 자료 <b>${s.totals.complete}회차</b>`);
   $('#hero-sum').innerHTML = parts.length ? parts.join(' · ') + '.' : '현황 자료를 불러오지 못했습니다.';
-  if (b?.owner) {
-    $('#owner').textContent = `${b.owner} · 연구 현황`;
-    document.title = `${b.owner} · 연구 현황`;
-  }
   const chip = (name, iso, verb, ok) => {
     if (!ok) return `<span class="chip err"><i></i>${name} · 불러오기 실패</span>`;
     const age = diffDays(new Date(iso).toISOString().slice(0, 10), today);
@@ -467,7 +463,7 @@ function renderLinks() {
 async function renderPages() {
   const { pages } = await getJson('pages.json');
   const url = (href) => (href.startsWith('/') && href !== '/drone/' ? BASE + href : href.startsWith('/') ? '.' + href : href);
-  $('#pages').innerHTML = pages.map((p) => `<a class="page-card ${esc(p.color ?? 'gray')}" href="${esc(url(p.href))}">
+  $('#pages').innerHTML = pages.filter((p) => p.href !== '/work-board/').map((p) => `<a class="page-card ${esc(p.color ?? 'gray')}" href="${esc(url(p.href))}">
     <span class="ic" aria-hidden="true">${esc(p.icon ?? '→')}</span><span><b>${esc(p.title)}</b><span class="d">${esc(p.desc ?? '')}</span></span><span class="go" aria-hidden="true">→</span></a>`).join('');
 }
 
