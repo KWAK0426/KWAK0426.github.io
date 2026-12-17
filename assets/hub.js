@@ -190,17 +190,16 @@ function setupDroneFilters(s) {
           const complete = r && r.photos != null && r.dem === true && r.gps === true;
           const partial = r && !complete && (r.photos != null || r.dem === true || r.gps === true || r.products === true || r.raw === true);
           const cls = complete ? 'complete' : partial ? 'partial' : 'empty';
-          const isBackup = (BACKUP_SETS[d.date] || []).includes(n) && d.observer === '농업위성센터';
-          const label = isBackup ? '원자료' : (r?.products ? '산출물' : r?.raw ? '원자료' : '');
-          const description = `${d.date} ${n}${d.kind}${isBackup ? ' · 백업 파일명에 해당 세트 확인, 회차 대응 별도 확인' : ''}${r?.products ? ' · 분석 산출물 확인' : ''}${r?.raw ? ' · 원자료 백업 확인' : ''} · Photos ${r?.photos == null ? '미확인' : num(r.photos) + '장'} · DEM ${val(r?.dem)} · GPS ${val(r?.gps)}`;
+          const label = r?.products ? '산출물' : '';
+          const description = `${d.date} ${n}${d.kind}${r?.products ? ' · 분석 산출물 확인' : ''} · Photos ${r?.photos == null ? '미확인' : num(r.photos) + '장'} · DEM ${val(r?.dem)} · GPS ${val(r?.gps)}`;
           return `<div class="cell ${cls}" style="display:grid;place-items:center;cursor:default" role="gridcell" aria-label="${esc(description)}" title="${esc(description)}">${esc(label)}</div>`;
         })].join('');
       }).join('');
       const details = dates.map((d) => {
         const rows = d.rounds.map((r) => `<tr><td>${r.round}${esc(d.kind)}</td><td>${r.photos == null ? '미확인' : `${num(r.photos)}장`}</td><td>${val(r.dem)}</td><td>${val(r.gps)}</td></tr>`).join('');
-        return `<details><summary>${esc(d.date)} · ${esc(d.observer)} · 회차별 상세</summary><p>${esc(d.note)}</p>${d.observer === '농업위성센터' && SKY_ROUNDS[d.date] ? `<p>하늘사진 기록: 1~${SKY_ROUNDS[d.date]}차 · 사진 차수와 백업 세트의 대응은 별도 확인</p>` : ''}<table><thead><tr><th>${esc(d.kind)}</th><th>Photos</th><th>DEM</th><th>GPS</th></tr></thead><tbody>${rows}</tbody></table></details>`;
+        return `<details><summary>${esc(d.date)} · ${esc(d.observer)} · 회차별 상세</summary><p>${esc(d.note)}</p>${d.observer === '농업위성센터' && SKY_ROUNDS[d.date] ? `<p>하늘사진 기록: 1~${SKY_ROUNDS[d.date]}차 · 사진 차수와 백업 세트의 대응은 별도 확인</p>` : ''}${d.observer === '농업위성센터' && BACKUP_NOTES[d.date] ? `<p>${esc(BACKUP_NOTES[d.date])}</p>` : ''}<table><thead><tr><th>${esc(d.kind)}</th><th>Photos</th><th>DEM</th><th>GPS</th></tr></thead><tbody>${rows}</tbody></table></details>`;
       }).join('');
-      return `<section class="other-dataset"><h3>${esc(dates[0].site)} · ${esc([...new Set(dates.map((d) => d.observer))].join(' · '))}</h3><p class="mode-cap">Photos 수는 아래 상세보기 · 산출물 = 분석 결과 · 원자료 = 백업 세트 확인${new Set(dates.map((d) => d.observer)).size > 1 ? ' · 관측자는 날짜별 상세 참고' : ''}</p><div class="matrix" role="grid" aria-label="${esc(dates[0].site)} 날짜·회차별 자료 현황">${headings}${cells}</div><div class="legend"><span>원자료 = 백업 세트 확인</span><span>빈칸 = 회차 자료 미표시</span><span><i class="cell none" style="height:11px;border-radius:3px"></i>회차 밖</span></div>${details}</section>`;
+      return `<section class="other-dataset"><h3>${esc(dates[0].site)} · ${esc([...new Set(dates.map((d) => d.observer))].join(' · '))}</h3><p class="mode-cap">Photos 수와 수신 내역은 아래 상세보기 · 산출물 = 분석 결과${new Set(dates.map((d) => d.observer)).size > 1 ? ' · 관측자는 날짜별 상세 참고' : ''}</p><div class="matrix" role="grid" aria-label="${esc(dates[0].site)} 날짜·회차별 자료 현황">${headings}${cells}</div><div class="legend"><span>빈칸은 기상 상태를 뜻하지 않음</span><span>빈칸 = 회차 자료 미표시</span><span><i class="cell none" style="height:11px;border-radius:3px"></i>회차 밖</span></div>${details}</section>`;
     }).join('') || (matches.length ? '' : `<p class="drone-empty">관측 날짜와 회차 수가 아직 확인되지 않았습니다.</p><div class="matrix" role="grid" aria-label="관측 날짜 및 회차 미확인"><div class="mx-h"></div>${[1,2,3,4,5,6].map(n => `<div class="mx-h">${n}차</div>`).join('')}<div class="mx-date">날짜<small>미확인</small></div>${[1,2,3,4,5,6].map(() => '<div class="cell empty" style="display:grid;place-items:center;cursor:default">미확인</div>').join('')}</div>`);
     const hash = new URLSearchParams({ cover: cover.value, observer: observer.value, site: site.value });
     $('#drone-detail-link').href = `${DRONE}#${hash}`;
@@ -224,7 +223,7 @@ const MODE_CAP = {
   tarp: '주황: 방사보정 TIFF 확인 · 초록: 반사도 전체 생성 확인 · 지도: 타프 정사영상 확인',
 };
 const SKY_ROUNDS = { '2026-07-13': 5, '2026-07-14': 6, '2026-07-31': 6, '2026-08-26': 6, '2026-08-27': 5, '2026-09-22': 6 };
-const BACKUP_SETS = { '2026-07-13': [1,2,3,4,5], '2026-08-26': [1,3], '2026-08-27': [1,2,3,4,5], '2026-09-22': [1,2,3,4,5,6] };
+const BACKUP_NOTES = { '2026-07-14': '날짜별 분할 압축파일 수신 확인 · 회차별 대응은 확인 중', '2026-07-31': '날짜별 분할 압축파일 수신 확인 · 회차별 대응은 확인 중', '2026-08-26': '백업에는 1·3세트만 확인 · 미수신 자료는 기상 문제 (사용자 확인) · 세트 번호와 관측 회차의 대응은 별도 확인' };
 // 2026-12-17 연구실 저장 산출물 대조. 개수는 TIFF 파일 수이며 회차 전체 완결성과 품질은 별도다.
 const TARP_PROCESSING = {
   '2026-07-16#2': { radiance: 8680 },
