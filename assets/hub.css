@@ -311,7 +311,7 @@ h1, h2, h3, p { margin: 0; }
 #photos-details table { width: 100%; border-collapse: collapse; }
 #photos-details th, #photos-details td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line); }
 
-.matrix .cell.none { background: transparent; }
+.matrix .cell.none { visibility: hidden; }
 
 .ortho-icon { display: inline-block; width: 18px; height: 18px; vertical-align: middle; }
 

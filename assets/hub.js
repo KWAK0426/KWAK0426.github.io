@@ -203,7 +203,7 @@ function setupDroneFilters(s) {
         const rows = d.rounds.map((r) => `<tr><td>${r.round}${esc(d.kind)}</td><td>${r.photos == null ? '미확인' : `${num(r.photos)}장`}</td><td>${val(r.dem)}</td><td>${val(r.gps)}</td></tr>`).join('');
         return `<details><summary>${esc(d.date)} · ${esc(d.observer)} · 회차별 상세</summary><p>${esc(d.note)}</p>${d.observer === '농업위성센터' && SKY_ROUNDS[d.date] ? `<p>하늘사진 기록: 1~${SKY_ROUNDS[d.date]}차 · 사진 차수와 백업 세트의 대응은 별도 확인</p>` : ''}${d.observer === '농업위성센터' && BACKUP_NOTES[d.date] ? `<p>${esc(BACKUP_NOTES[d.date])}</p>` : ''}<table><thead><tr><th>${esc(d.kind)}</th><th>Photos</th><th>DEM</th><th>GPS</th></tr></thead><tbody>${rows}</tbody></table></details>`;
       }).join('');
-      return `<section class="other-dataset"><h3>${esc(dates[0].site)} · ${esc([...new Set(dates.map((d) => d.observer))].join(' · '))}</h3><p class="mode-cap">Photos 수와 수신 내역은 아래 상세보기 · 산출물 = 분석 결과${new Set(dates.map((d) => d.observer)).size > 1 ? ' · 관측자는 날짜별 상세 참고' : ''}</p><div class="matrix" role="grid" aria-label="${esc(dates[0].site)} 날짜·회차별 자료 현황">${headings}${cells}</div><div class="legend">${dates.some(d => d.observer === '농업위성센터') ? '<span>회색 = 원영상 보유 (사용자 확인)</span>' : ''}<span>⊗ 기상 문제로 자료 미수신</span><span>그 밖의 칸은 기상 상태를 뜻하지 않음</span><span>빈칸 = 회차 자료 미표시</span><span><i class="cell none" style="height:11px;border-radius:3px"></i>회차 밖</span></div>${details}</section>`;
+      return `<section class="other-dataset"><h3>${esc(dates[0].site)} · ${esc([...new Set(dates.map((d) => d.observer))].join(' · '))}</h3><p class="mode-cap">Photos 수와 수신 내역은 아래 상세보기 · 산출물 = 분석 결과${new Set(dates.map((d) => d.observer)).size > 1 ? ' · 관측자는 날짜별 상세 참고' : ''}</p><div class="matrix" role="grid" aria-label="${esc(dates[0].site)} 날짜·회차별 자료 현황">${headings}${cells}</div><div class="legend">${dates.some(d => d.observer === '농업위성센터') ? '<span>회색 = 원영상 보유 (사용자 확인)</span>' : ''}<span>⊗ 기상 문제로 자료 미수신</span><span>그 밖의 칸은 기상 상태를 뜻하지 않음</span><span>빈 자리 = 회차 없음</span></div>${details}</section>`;
     }).join('') || (matches.length ? '' : `<p class="drone-empty">관측 날짜와 회차 수가 아직 확인되지 않았습니다.</p><div class="matrix" role="grid" aria-label="관측 날짜 및 회차 미확인"><div class="mx-h"></div>${[1,2,3,4,5,6].map(n => `<div class="mx-h">${n}차</div>`).join('')}<div class="mx-date">날짜<small>미확인</small></div>${[1,2,3,4,5,6].map(() => '<div class="cell empty" style="display:grid;place-items:center;cursor:default">미확인</div>').join('')}</div>`);
     const hash = new URLSearchParams({ cover: cover.value, observer: observer.value, site: site.value });
     $('#drone-detail-link').href = `${DRONE}#${hash}`;
@@ -339,7 +339,7 @@ function renderMatrix(s, mode) {
   $('#mode-cap').textContent = MODE_CAP[mode];
   $('#matrix-legend').innerHTML = (mode === 'panel' ? '<span><i style="background:var(--st-complete)"></i>패널 정사영상 있음 · 사용자 지정</span>' : '<span><i class="tarp-radiance-key"></i>△ 방사보정 TIFF 확인</span><span><i class="tarp-reflectance-key"></i>완료: 반사도 전체 생성 확인</span><span>일부: 반사도 일부 생성 · 검증 필요</span><span>? 미확인</span><span>지도: 타프 정사영상 확인</span><span>⊗ 타프 미설치</span>')
     + (mode === 'panel' ? '<span>↗ 공통 뷰어 등록</span>' : '')
-    + '<span><i class="cell none" style="height:11px;border-radius:3px"></i>회차 없음</span>'
+    + '<span>빈 자리 = 회차 없음</span>'
     + '<span>칸을 선택하면 Photos 등 상세 확인</span>';
 }
 
