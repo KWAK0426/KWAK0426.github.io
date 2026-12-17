@@ -2,6 +2,19 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "981b283",
+   "time": "2026-12-17 15:49",
+   "date": "2026-12-17",
+   "weekday": "목",
+   "pc": "연코",
+   "title": "타프 미설치와 파일 손상 구분",
+   "files": [
+    "assets/hub.css",
+    "assets/hub.js",
+    "index.html"
+   ]
+  },
+  {
    "sha": "ffdbd1f",
    "time": "2026-12-17 15:40",
    "date": "2026-12-17",
@@ -347,17 +360,6 @@
    "weekday": "수",
    "pc": "이전 기록",
    "title": "Dragonball checklist: 전체 view grouped by year first, then line",
-   "files": [
-    "dragonball-figures/index.html"
-   ]
-  },
-  {
-   "sha": "6c97f60",
-   "time": "2026-11-04 22:28",
-   "date": "2026-11-04",
-   "weekday": "수",
-   "pc": "이전 기록",
-   "title": "Dragonball checklist: order lines by latest release in 전체 view",
    "files": [
     "dragonball-figures/index.html"
    ]
