@@ -179,7 +179,7 @@ const TARP_PROCESSING = {
   '2026-07-16#2': { radiance: 8680, radianceRunComplete: true },
   '2026-07-16#3': { radiance: 9070, radianceRunComplete: true },
   '2026-07-31#1': { radiance: 6990, radianceRunComplete: true, saturated: true, note: '기준 영상 IMG_0645의 타프 ROI에서 일부 밴드 포화 확인. 누락 밴드는 패널 반사도로 대체할 예정이며, 적용 및 검증은 미완료.' },
-  '2026-07-31#2': { radiance: 7670, radianceRunComplete: true, reflectance: 'partial', note: 'ELC TIFF 4,660개 확인. 기존 결과 오류 및 수정본 재검증 필요. 원영상 포화 픽셀 검출 · 타프 ROI 포화 여부 미확인.' },
+  '2026-07-31#2': { radiance: 7670, radianceRunComplete: true, reflectance: 'partial', saturated: true, note: 'IMG_1313의 사용자 검토 타프 ROI에서 36%·56% 타프 포화 확인 (444·475·650·668nm). 반사도 TIFF 기존 결과 오류 및 수정본 재검증 필요. 누락 밴드는 패널 반사도로 대체 예정.' },
   '2026-07-31#3': { radiance: 7310, radianceRunComplete: true, note: '원영상 포화 픽셀 검출 · 타프 ROI 포화 여부 미확인.' },
   '2026-07-31#4': { radiance: 5750, radianceRunComplete: true },
   '2026-07-31#5': { radiance: 7960, radianceRunComplete: true, note: '원영상 포화 픽셀 검출 · 타프 ROI 포화 여부 미확인.' },
