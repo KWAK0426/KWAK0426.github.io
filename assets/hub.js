@@ -263,7 +263,7 @@ function renderMatrix(s, mode) {
       const c = cellFor(r, mode);
       const tarpUnavailable = mode === 'tarp' && ['2026-05-10', '2026-06-30'].includes(r.date);
       const mosaics = mode === 'panel' && !tarpUnavailable ? (s.mosaics?.get(`${date}#${n}`) ?? []) : [];
-      if (tarpUnavailable) { c.cls = 'tarp-unavailable'; c.label = '타프 미설치 · 타프 반사도 대상 아님'; }
+      if (tarpUnavailable) { c.cls = 'tarp-unavailable'; c.label = '타프 미설치 · 타프 반사도 대상 아님'; c.saturated = false; }
       else if (mode === 'tarp' && !(r.date === '2026-08-24' && r.round === 1)) { c.cls = 'tarp-blank'; c.text = ''; c.saturated = false; }
       if (mode === 'panel') c.tip += mosaicTipLine(mosaics, s.mosaics);
       if (mode === 'panel' && !(r.date === '2026-08-24' && r.round === 1)) c.cls += ' has-mosaic';
