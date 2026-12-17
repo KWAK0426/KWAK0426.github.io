@@ -221,10 +221,24 @@ function setupDroneFilters(s) {
 // ---- 회차 행렬: 패널/타프 반사도 전환. 회차 구성(1~6차, 초과 칸 없음)은 두 모드가 같다 ----
 const MODE_CAP = {
   panel: '패널 Photos 수는 회차 상세에서 확인 · 초록 칸은 사용자 지정 정사영상 있음 · 뷰어 등록은 별도',
-  tarp: '타프 Photos 수는 회차 상세에서 확인 · 정사영상 여부는 보정 종류별 확인 필요',
+  tarp: '주황: 방사보정 TIFF 확인 · 초록: 반사도 전체 생성 확인 · 지도: 타프 정사영상 확인',
 };
 const SKY_ROUNDS = { '2026-07-13': 5, '2026-07-14': 6, '2026-07-31': 6, '2026-08-26': 6, '2026-08-27': 5, '2026-09-22': 6 };
 const BACKUP_SETS = { '2026-07-13': [1,2,3,4,5], '2026-08-26': [1,3], '2026-08-27': [1,2,3,4,5], '2026-09-22': [1,2,3,4,5,6] };
+// 2026-12-17 연구실 저장 산출물 대조. 개수는 TIFF 파일 수이며 회차 전체 완결성과 품질은 별도다.
+const TARP_PROCESSING = {
+  '2026-07-16#2': { radiance: 8680 },
+  '2026-07-31#1': { radiance: 6990 },
+  '2026-07-31#2': { radiance: 7670, reflectance: 'partial', note: 'ELC TIFF 4,660개 확인. 기존 결과 오류 및 수정본 재검증 필요.' },
+  '2026-07-31#3': { radiance: 7310 },
+  '2026-07-31#4': { radiance: 5750 },
+  '2026-07-31#5': { radiance: 7960 },
+  '2026-08-24#2': { radiance: 3235 },
+  '2026-09-08#1': { radiance: 7110 },
+  '2026-09-08#2': { radiance: 7370, reflectance: 'partial', note: '별도 6밴드 반사도 산출물 확인. 통합 실행 중단·실패 기록, 전체 완료 미확인.' },
+  '2026-09-08#3': { radiance: 7330, reflectance: 'partial', note: 'ELC 적용 완료 기록과 반사도 TIFF 5,068개 확인. 회차 전체 완결성과 품질 미확인.' },
+  '2026-09-08#4': { radiance: 6240 },
+};
 const TARP_STATE = { present: '타프 Photos 있음', notmade: '미생성 (확인됨)', unknown: '미확인' };
 const srcLabel = (k) => (k ? ` (${+k.slice(0, 2)}/${+k.slice(2)} 기록)` : '');
 
@@ -238,17 +252,27 @@ function cellFor(r, mode) {
       label: `패널 · ${DRONE_STATE[r.state]} · Photos ${r.photo_label} · DEM ${r.dem ? '있음' : '미발견'} · GPS ${r.gps ? '있음' : '미발견'} · 관측 ${r.time_label}`,
     };
   }
-  const t = r.tarp;
+  const p = TARP_PROCESSING[`${r.date}#${r.round}`] || {};
+  const finished = p.reflectance === 'complete';
+  const stage = finished ? '반사도 생성 확인' : p.reflectance === 'partial' ? '방사보정 확인 · 반사도 일부 생성' : p.radiance ? '방사보정 TIFF 확인 · 반사도 미확인' : '방사보정·반사도 미확인';
   return {
-    cls: { present: 'tarp-present', notmade: 'notmade', unknown: 'empty' }[t.state], flag: false, sel: t.selection > 0, tip: tarpTip(r),
-    text: t.state === 'present' ? num(t.photos) : t.state === 'notmade' ? '미생성' : '미확인',
-    label: `타프 · ${TARP_STATE[t.state]}${t.selection ? ` · 선정 기록 ${t.selection}개` : ''}`,
+    cls: finished ? 'tarp-reflectance' : p.radiance ? 'tarp-radiance' : 'empty',
+    flag: false, sel: false, text: finished ? '완료' : p.reflectance === 'partial' ? '일부' : p.radiance ? '방사' : '?',
+    ortho: p.ortho === true, label: stage, tip: tarpTip(r),
   };
 }
 
 function tarpTip(r) {
   const t = r.tarp;
-  const lines = [t.state === 'unknown' ? '타프 Photos: 미확인 · 기록 없음 (0개 아님)' : `타프 Photos: ${num(t.photos)}장${srcLabel(t.photos_source)}`];
+  const p = TARP_PROCESSING[`${r.date}#${r.round}`] || {};
+  const lines = [
+    p.radiance ? `방사보정: TIFF ${num(p.radiance)}개 확인 · 전체 완료 여부 미확인` : '방사보정: 미확인',
+    p.reflectance === 'complete' ? '타프 반사도: 전체 생성 확인' : p.reflectance === 'partial' ? '타프 반사도: 일부 산출물 확인 · 전체 완료 및 품질 미확인' : '타프 반사도: 미확인',
+    p.ortho === true ? '타프 정사영상: 확인' : '타프 정사영상: 미확인',
+    '대조: 2026-12-17 · 파일 존재와 반사도 정확도 검증은 별개',
+    t.state === 'unknown' ? '타프 Photos: 미확인 · 기록 없음 (0개 아님)' : `타프 Photos: ${num(t.photos)}장${srcLabel(t.photos_source)}`,
+  ];
+  if (p.note) lines.push(p.note);
   if (t.elc_images_total) lines.push(`참고 · 타프 ELC 영상 ${num(t.elc_images_done)} / ${num(t.elc_images_total)}장${srcLabel(t.elc_source)}`);
   if (t.selection) lines.push(`타프 선정 기록 ${t.selection}개${srcLabel(t.selection_source)}`);
   if (t.note) lines.push(t.note);
@@ -266,14 +290,15 @@ function renderMatrix(s, mode) {
       if (!r) { cells.push(`<div class="cell none" aria-label="${md(date)} ${n}차: 회차 없음"></div>`); continue; }
       const c = cellFor(r, mode);
       const tarpUnavailable = mode === 'tarp' && ['2026-05-10', '2026-06-30'].includes(r.date);
-      const mosaics = tarpUnavailable ? [] : (s.mosaics?.get(`${date}#${n}`) ?? []);
+      const mosaics = mode === 'panel' && !tarpUnavailable ? (s.mosaics?.get(`${date}#${n}`) ?? []) : [];
       if (tarpUnavailable) { c.cls = 'tarp-unavailable'; c.label = '타프 미설치 · 타프 반사도 대상 아님'; }
-      c.tip += mosaicTipLine(mosaics, s.mosaics);
+      if (mode === 'panel') c.tip += mosaicTipLine(mosaics, s.mosaics);
       if (mode === 'panel' && !(r.date === '2026-08-24' && r.round === 1)) c.cls += ' has-mosaic';
-      c.text = r.date === '2026-08-24' && r.round === 1 ? '파일 손상' : '';
+      if (mode === 'panel') c.text = r.date === '2026-08-24' && r.round === 1 ? '파일 손상' : '';
       const panelOrtho = mode === 'panel' && !(r.date === '2026-08-24' && r.round === 1);
-      const cellContent = tarpUnavailable ? '<svg class="tarp-na-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6m0-6l-6 6"/></svg>' : panelOrtho ? '<svg class="ortho-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>' : esc(c.text);
-      cells.push(`<button type="button" class="cell ${c.cls}" data-key="${date}#${n}" ${tarpUnavailable ? 'disabled title="타프 미설치 · 타프 반사도 대상 아님"' : ''} aria-label="${esc(`${md(date)} ${n}차 · ${c.label}${panelOrtho ? ' · 패널 정사영상 있음, 사용자 지정' : ''}${mosaics.length ? ' · 공통 뷰어 등록, 누르면 열림' : ''}`)}">${cellContent}`
+      const tarpOrtho = mode === 'tarp' && c.ortho === true;
+      const cellContent = tarpUnavailable ? '<svg class="tarp-na-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6m0-6l-6 6"/></svg>' : panelOrtho || tarpOrtho ? '<svg class="ortho-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>' : esc(c.text);
+      cells.push(`<button type="button" class="cell ${c.cls}" data-key="${date}#${n}" ${tarpUnavailable ? 'disabled title="타프 미설치 · 타프 반사도 대상 아님"' : ''} aria-label="${esc(`${md(date)} ${n}차 · ${c.label}${panelOrtho ? ' · 패널 정사영상 있음, 사용자 지정' : ''}${tarpOrtho ? ' · 타프 정사영상 확인' : ''}${mosaics.length ? ' · 공통 뷰어 등록, 누르면 열림' : ''}`)}">${cellContent}`
         + `${c.flag ? '<span class="flag" aria-hidden="true"></span>' : ''}${c.sel ? '<span class="sel" aria-hidden="true"></span>' : ''}${mosaics.length ? '<span class="mz" aria-hidden="true">↗</span>' : ''}</button>`);
     }
   }
@@ -282,8 +307,8 @@ function renderMatrix(s, mode) {
   mx.querySelectorAll('button.cell').forEach((el) => {
     if (el.disabled) return;
     const r = byKey.get(el.dataset.key);
-    const mosaics = s.mosaics?.get(el.dataset.key) ?? [];
-    const show = () => showTip(el, cellFor(r, mode).tip + mosaicTipLine(mosaics, s.mosaics));
+    const mosaics = mode === 'panel' ? (s.mosaics?.get(el.dataset.key) ?? []) : [];
+    const show = () => showTip(el, cellFor(r, mode).tip + (mode === 'panel' ? mosaicTipLine(mosaics, s.mosaics) : ''));
     el.addEventListener('pointerenter', show);
     el.addEventListener('focus', show);
     el.addEventListener('pointerleave', hideTip);
@@ -299,8 +324,8 @@ function renderMatrix(s, mode) {
   }).join('');
   $('#photos-details').innerHTML = `<summary>${mode === 'panel' ? '패널' : '타프'} Photos 상세보기</summary><div class="table-scroll"><table><thead><tr><th>날짜 · 회차</th><th>Photos</th></tr></thead><tbody>${photoRows}</tbody></table></div>`;
   $('#mode-cap').textContent = MODE_CAP[mode];
-  $('#matrix-legend').innerHTML = (mode === 'panel' ? '<span><i style="background:var(--st-complete)"></i>패널 정사영상 있음 · 사용자 지정</span>' : '<span>⊗ 타프 미설치 · 대상 아님</span><span>타프 정사영상 등록 상태 별도 확인</span>')
-    + '<span>↗ 공통 뷰어 등록</span>'
+  $('#matrix-legend').innerHTML = (mode === 'panel' ? '<span><i style="background:var(--st-complete)"></i>패널 정사영상 있음 · 사용자 지정</span>' : '<span><i class="tarp-radiance-key"></i>방사: 방사보정 TIFF 확인</span><span><i class="tarp-reflectance-key"></i>완료: 반사도 전체 생성 확인</span><span>일부: 반사도 일부 생성 · 검증 필요</span><span>? 미확인</span><span>지도: 타프 정사영상 확인</span><span>⊗ 타프 미설치</span>')
+    + (mode === 'panel' ? '<span>↗ 공통 뷰어 등록</span>' : '')
     + '<span><i class="cell none" style="height:11px;border-radius:3px"></i>회차 없음</span>'
     + '<span>칸을 선택하면 Photos 등 상세 확인</span>';
 }

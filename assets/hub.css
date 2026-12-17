@@ -319,3 +319,9 @@ h1, h2, h3, p { margin: 0; }
 #matrix .cell.file-damaged { background: #3d434c; color: #fff; font-weight: 700; }
 #matrix .cell.tarp-unavailable { background: var(--surface); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--line); cursor: not-allowed; opacity: .7; }
 .tarp-na-icon { width: 18px; height: 18px; vertical-align: middle; }
+
+/* 타프 처리 산출물 단계: 존재 확인과 품질 검증은 별도 */
+#matrix .cell.tarp-radiance { background: #c66a10; color: #fff; }
+#matrix .cell.tarp-reflectance { background: #177849; color: #fff; }
+.legend i.tarp-radiance-key { background: #c66a10; }
+.legend i.tarp-reflectance-key { background: #177849; }
