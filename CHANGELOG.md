@@ -11,6 +11,8 @@
 
 ## 2026-12-17 (목)
 
+- **16:30** · 이전 기록 · Link drone summary to observation hub  
+  `assets/hub.js`, `index.html` (bc937f0)
 - **16:27** · 이전 기록 · Unify target round symbols and clarify saturation evidence  
   `assets/hub.js`, `index.html` (4cdef0d)
 - **16:24** · 이전 기록 · Summarize rounds and recorded Drive progress  
