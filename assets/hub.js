@@ -229,7 +229,7 @@ const TARP_STATE = { present: '타프 Photos 있음', notmade: '미생성 (확�
 const srcLabel = (k) => (k ? ` (${+k.slice(0, 2)}/${+k.slice(2)} 기록)` : '');
 
 function cellFor(r, mode) {
-  if (r.date === '2026-08-24' && r.round === 1) return { cls: 'empty', flag: false, sel: false, text: '✕', label: '자료 유실 · 사용자 확인', tip: `<b>${md(r.date)} ${r.round}차 · 자료 유실</b><span>사용자 확인. 기존 수량과 처리 상태는 과거 기록입니다.</span>` };
+  if (r.date === '2026-08-24' && r.round === 1) return { cls: 'file-damaged', flag: false, sel: false, text: '파일 손상', label: '파일 손상 · 사용자 확인', tip: `<b>${md(r.date)} ${r.round}차 · 파일 손상</b><span>관측은 수행했으며 파일이 손상됨 · 사용자 확인. 기존 수량과 처리 상태는 과거 기록입니다.</span>` };
   if (mode === 'panel') {
     const partialRead = r.photo_label.startsWith('일부 읽기');
     return {
@@ -265,19 +265,22 @@ function renderMatrix(s, mode) {
       const r = byKey.get(`${date}#${n}`);
       if (!r) { cells.push(`<div class="cell none" aria-label="${md(date)} ${n}차: 회차 없음"></div>`); continue; }
       const c = cellFor(r, mode);
-      const mosaics = s.mosaics?.get(`${date}#${n}`) ?? [];
+      const tarpUnavailable = mode === 'tarp' && ['2026-05-10', '2026-06-30'].includes(r.date);
+      const mosaics = tarpUnavailable ? [] : (s.mosaics?.get(`${date}#${n}`) ?? []);
+      if (tarpUnavailable) { c.cls = 'tarp-unavailable'; c.label = '타프 미설치 · 타프 반사도 대상 아님'; }
       c.tip += mosaicTipLine(mosaics, s.mosaics);
       if (mode === 'panel' && !(r.date === '2026-08-24' && r.round === 1)) c.cls += ' has-mosaic';
-      c.text = r.date === '2026-08-24' && r.round === 1 ? '자료 유실' : '';
+      c.text = r.date === '2026-08-24' && r.round === 1 ? '파일 손상' : '';
       const panelOrtho = mode === 'panel' && !(r.date === '2026-08-24' && r.round === 1);
-      const cellContent = panelOrtho ? '<svg class="ortho-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>' : esc(c.text);
-      cells.push(`<button type="button" class="cell ${c.cls}" data-key="${date}#${n}" aria-label="${esc(`${md(date)} ${n}차 · ${c.label}${panelOrtho ? ' · 패널 정사영상 있음, 사용자 지정' : ''}${mosaics.length ? ' · 공통 뷰어 등록, 누르면 열림' : ''}`)}">${cellContent}`
+      const cellContent = tarpUnavailable ? '<svg class="tarp-na-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6m0-6l-6 6"/></svg>' : panelOrtho ? '<svg class="ortho-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>' : esc(c.text);
+      cells.push(`<button type="button" class="cell ${c.cls}" data-key="${date}#${n}" ${tarpUnavailable ? 'disabled title="타프 미설치 · 타프 반사도 대상 아님"' : ''} aria-label="${esc(`${md(date)} ${n}차 · ${c.label}${panelOrtho ? ' · 패널 정사영상 있음, 사용자 지정' : ''}${mosaics.length ? ' · 공통 뷰어 등록, 누르면 열림' : ''}`)}">${cellContent}`
         + `${c.flag ? '<span class="flag" aria-hidden="true"></span>' : ''}${c.sel ? '<span class="sel" aria-hidden="true"></span>' : ''}${mosaics.length ? '<span class="mz" aria-hidden="true">↗</span>' : ''}</button>`);
     }
   }
   const mx = $('#matrix');
   mx.innerHTML = cells.join('');
   mx.querySelectorAll('button.cell').forEach((el) => {
+    if (el.disabled) return;
     const r = byKey.get(el.dataset.key);
     const mosaics = s.mosaics?.get(el.dataset.key) ?? [];
     const show = () => showTip(el, cellFor(r, mode).tip + mosaicTipLine(mosaics, s.mosaics));
@@ -289,13 +292,14 @@ function renderMatrix(s, mode) {
     else { el.classList.add('no-link'); el.addEventListener('click', show); }
   });
   const photoRows = s.rounds.map((r) => {
-    const count = r.date === '2026-08-24' && r.round === 1 ? '자료 유실'
+    const count = r.date === '2026-08-24' && r.round === 1 ? '파일 손상'
+      : mode === 'tarp' && ['2026-05-10', '2026-06-30'].includes(r.date) ? '타프 미설치 · 대상 아님'
       : mode === 'panel' ? r.photo_label : r.tarp.state === 'present' ? num(r.tarp.photos) + '장' : TARP_STATE[r.tarp.state];
     return `<tr><td>${esc(r.date)} · ${r.round}차</td><td>${esc(count)}</td></tr>`;
   }).join('');
   $('#photos-details').innerHTML = `<summary>${mode === 'panel' ? '패널' : '타프'} Photos 상세보기</summary><div class="table-scroll"><table><thead><tr><th>날짜 · 회차</th><th>Photos</th></tr></thead><tbody>${photoRows}</tbody></table></div>`;
   $('#mode-cap').textContent = MODE_CAP[mode];
-  $('#matrix-legend').innerHTML = (mode === 'panel' ? '<span><i style="background:var(--st-complete)"></i>패널 정사영상 있음 · 사용자 지정</span>' : '<span>타프 정사영상 등록 상태 별도 확인</span>')
+  $('#matrix-legend').innerHTML = (mode === 'panel' ? '<span><i style="background:var(--st-complete)"></i>패널 정사영상 있음 · 사용자 지정</span>' : '<span>⊗ 타프 미설치 · 대상 아님</span><span>타프 정사영상 등록 상태 별도 확인</span>')
     + '<span>↗ 공통 뷰어 등록</span>'
     + '<span><i class="cell none" style="height:11px;border-radius:3px"></i>회차 없음</span>'
     + '<span>칸을 선택하면 Photos 등 상세 확인</span>';
