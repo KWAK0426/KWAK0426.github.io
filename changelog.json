@@ -2,6 +2,18 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "0ea5491",
+   "time": "2026-12-17 16:10",
+   "date": "2026-12-17",
+   "weekday": "목",
+   "pc": "이전 기록",
+   "title": "Mark radiometric status with triangle",
+   "files": [
+    "assets/hub.js",
+    "index.html"
+   ]
+  },
+  {
    "sha": "80e37b3",
    "time": "2026-12-17 16:07",
    "date": "2026-12-17",
@@ -350,22 +362,6 @@
    "title": "Update drone dashboard filters and verified photo inventories",
    "files": [
     "drone/index.html"
-   ]
-  },
-  {
-   "sha": "07bc2e4",
-   "time": "2026-11-18 14:06",
-   "date": "2026-11-18",
-   "weekday": "수",
-   "pc": "이전 기록",
-   "title": "Show separately verified RGB capture times",
-   "files": [
-    "assets/hub.js",
-    "drone/index.html",
-    "drone/summary.json",
-    "index.html",
-    "tools/sync_drone.py",
-    "tools/test_sync_drone.py"
    ]
   }
  ]
