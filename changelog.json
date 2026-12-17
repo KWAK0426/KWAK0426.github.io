@@ -2,6 +2,18 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "5fea1a6",
+   "time": "2026-12-17 16:04",
+   "date": "2026-12-17",
+   "weekday": "목",
+   "pc": "이전 기록",
+   "title": "Correct Gangseo radiometric progress from processing logs",
+   "files": [
+    "assets/hub.js",
+    "index.html"
+   ]
+  },
+  {
    "sha": "b585703",
    "time": "2026-12-17 15:59",
    "date": "2026-12-17",
@@ -353,18 +365,6 @@
    "files": [
     "drone/index.html",
     "drone/viewer-links.js"
-   ]
-  },
-  {
-   "sha": "2f657c0",
-   "time": "2026-11-18 12:47",
-   "date": "2026-11-18",
-   "weekday": "수",
-   "pc": "이전 기록",
-   "title": "Protect drone dashboard from stale publication",
-   "files": [
-    "tools/sync_drone.py",
-    "tools/test_sync_drone.py"
    ]
   }
  ]
