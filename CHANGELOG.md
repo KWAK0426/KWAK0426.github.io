@@ -11,6 +11,8 @@
 
 ## 2026-12-17 (목)
 
+- **16:48** · 이전 기록 · Clarify unreceived and unverified data colors  
+  `assets/hub.css`, `assets/hub.js`, `index.html` (ad8e8f5)
 - **16:46** · 이전 기록 · Update tarp saturation and remove work-board content  
   `assets/hub.js`, `index.html` (bb3a266)
 - **16:30** · 이전 기록 · Link drone summary to observation hub  
