@@ -2,6 +2,18 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "727fc26",
+   "time": "2026-12-17 16:51",
+   "date": "2026-12-17",
+   "weekday": "목",
+   "pc": "이전 기록",
+   "title": "Mark verified July 31 second flight tarp saturation",
+   "files": [
+    "assets/hub.js",
+    "index.html"
+   ]
+  },
+  {
    "sha": "ad8e8f5",
    "time": "2026-12-17 16:48",
    "date": "2026-12-17",
@@ -358,17 +370,6 @@
    "title": "NBAR 관측 일정과 회차 연결",
    "files": [
     "index.html"
-   ]
-  },
-  {
-   "sha": "776cef5",
-   "time": "2026-12-03 15:41",
-   "date": "2026-12-03",
-   "weekday": "목",
-   "pc": "연코",
-   "title": "NBAR 관측 일정 공통 표시 추가",
-   "files": [
-    "assets/nbar-schedule.js"
    ]
   }
  ]

@@ -11,6 +11,8 @@
 
 ## 2026-12-17 (목)
 
+- **16:51** · 이전 기록 · Mark verified July 31 second flight tarp saturation  
+  `assets/hub.js`, `index.html` (727fc26)
 - **16:48** · 이전 기록 · Clarify unreceived and unverified data colors  
   `assets/hub.css`, `assets/hub.js`, `index.html` (ad8e8f5)
 - **16:46** · 이전 기록 · Update tarp saturation and remove work-board content  
