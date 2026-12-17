@@ -11,6 +11,8 @@
 
 ## 2026-12-17 (목)
 
+- **15:59** · GitHub 웹 · 위성센터 자료 미수신 상태 구분  
+  `assets/hub.css`, `assets/hub.js`, `index.html` (b585703)
 - **15:55** · 이전 기록 · Show tarp radiance and reflectance progress  
   `assets/hub.css`, `assets/hub.js`, `index.html` (6510a63)
 - **15:49** · 연코 · 타프 미설치와 파일 손상 구분  

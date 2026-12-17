@@ -2,6 +2,19 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "b585703",
+   "time": "2026-12-17 15:59",
+   "date": "2026-12-17",
+   "weekday": "목",
+   "pc": "GitHub 웹",
+   "title": "위성센터 자료 미수신 상태 구분",
+   "files": [
+    "assets/hub.css",
+    "assets/hub.js",
+    "index.html"
+   ]
+  },
+  {
    "sha": "6510a63",
    "time": "2026-12-17 15:55",
    "date": "2026-12-17",
@@ -352,18 +365,6 @@
    "files": [
     "tools/sync_drone.py",
     "tools/test_sync_drone.py"
-   ]
-  },
-  {
-   "sha": "50d1708",
-   "time": "2026-11-18 11:17",
-   "date": "2026-11-18",
-   "weekday": "수",
-   "pc": "연코",
-   "title": "8/24 1·2회차 Photos 현황 정정",
-   "files": [
-    "drone/index.html",
-    "drone/summary.json"
    ]
   }
  ]
