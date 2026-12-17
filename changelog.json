@@ -2,6 +2,19 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "80e37b3",
+   "time": "2026-12-17 16:07",
+   "date": "2026-12-17",
+   "weekday": "목",
+   "pc": "GitHub 웹",
+   "title": "위성센터 원영상 및 미수신 칸 구분",
+   "files": [
+    "assets/hub.css",
+    "assets/hub.js",
+    "index.html"
+   ]
+  },
+  {
    "sha": "5fea1a6",
    "time": "2026-12-17 16:04",
    "date": "2026-12-17",
@@ -353,18 +366,6 @@
     "index.html",
     "tools/sync_drone.py",
     "tools/test_sync_drone.py"
-   ]
-  },
-  {
-   "sha": "9fd30cf",
-   "time": "2026-11-18 13:10",
-   "date": "2026-11-18",
-   "weekday": "수",
-   "pc": "이전 기록",
-   "title": "Connect shared dashboard to mosaic viewer",
-   "files": [
-    "drone/index.html",
-    "drone/viewer-links.js"
    ]
   }
  ]

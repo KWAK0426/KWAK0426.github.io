@@ -11,6 +11,8 @@
 
 ## 2026-12-17 (목)
 
+- **16:07** · GitHub 웹 · 위성센터 원영상 및 미수신 칸 구분  
+  `assets/hub.css`, `assets/hub.js`, `index.html` (80e37b3)
 - **16:04** · 이전 기록 · Correct Gangseo radiometric progress from processing logs  
   `assets/hub.js`, `index.html` (5fea1a6)
 - **15:59** · GitHub 웹 · 위성센터 자료 미수신 상태 구분  
