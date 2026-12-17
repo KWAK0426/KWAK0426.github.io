@@ -11,6 +11,8 @@
 
 ## 2026-12-17 (목)
 
+- **16:27** · 이전 기록 · Unify target round symbols and clarify saturation evidence  
+  `assets/hub.js`, `index.html` (4cdef0d)
 - **16:24** · 이전 기록 · Summarize rounds and recorded Drive progress  
   `assets/hub.js`, `index.html` (085fb6f)
 - **16:21** · GitHub 웹 · 영덕·익산 원영상 보유 설명 정정  

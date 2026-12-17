@@ -2,6 +2,18 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "4cdef0d",
+   "time": "2026-12-17 16:27",
+   "date": "2026-12-17",
+   "weekday": "목",
+   "pc": "이전 기록",
+   "title": "Unify target round symbols and clarify saturation evidence",
+   "files": [
+    "assets/hub.js",
+    "index.html"
+   ]
+  },
+  {
    "sha": "085fb6f",
    "time": "2026-12-17 16:24",
    "date": "2026-12-17",
@@ -353,17 +365,6 @@
    "title": "8월 24일 자료 유실 표시",
    "files": [
     "drone/index.html"
-   ]
-  },
-  {
-   "sha": "a83142b",
-   "time": "2026-12-03 15:33",
-   "date": "2026-12-03",
-   "weekday": "목",
-   "pc": "연코",
-   "title": "8월 24일 자료 유실 표시",
-   "files": [
-    "assets/hub.js"
    ]
   }
  ]
