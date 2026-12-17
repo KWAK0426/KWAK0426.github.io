@@ -270,7 +270,7 @@ function cellFor(r, mode) {
   const stage = finished ? '반사도 생성 확인' : p.reflectance === 'partial' ? '방사보정 확인 · 반사도 일부 생성' : p.radiance ? '방사보정 TIFF 확인 · 반사도 미확인' : '방사보정·반사도 미확인';
   return {
     cls: finished ? 'tarp-reflectance' : p.radiance ? 'tarp-radiance' : 'empty',
-    flag: false, sel: false, text: finished ? '완료' : p.reflectance === 'partial' ? '일부' : p.radiance ? '방사' : '?',
+    flag: false, sel: false, text: finished ? '완료' : p.reflectance === 'partial' ? '△ 일부' : p.radiance ? '△' : '?',
     ortho: p.ortho === true, label: stage, tip: tarpTip(r),
   };
 }
@@ -337,7 +337,7 @@ function renderMatrix(s, mode) {
   }).join('');
   $('#photos-details').innerHTML = `<summary>${mode === 'panel' ? '패널' : '타프'} Photos 상세보기</summary><div class="table-scroll"><table><thead><tr><th>날짜 · 회차</th><th>Photos</th></tr></thead><tbody>${photoRows}</tbody></table></div>`;
   $('#mode-cap').textContent = MODE_CAP[mode];
-  $('#matrix-legend').innerHTML = (mode === 'panel' ? '<span><i style="background:var(--st-complete)"></i>패널 정사영상 있음 · 사용자 지정</span>' : '<span><i class="tarp-radiance-key"></i>방사: 방사보정 TIFF 확인</span><span><i class="tarp-reflectance-key"></i>완료: 반사도 전체 생성 확인</span><span>일부: 반사도 일부 생성 · 검증 필요</span><span>? 미확인</span><span>지도: 타프 정사영상 확인</span><span>⊗ 타프 미설치</span>')
+  $('#matrix-legend').innerHTML = (mode === 'panel' ? '<span><i style="background:var(--st-complete)"></i>패널 정사영상 있음 · 사용자 지정</span>' : '<span><i class="tarp-radiance-key"></i>△ 방사보정 TIFF 확인</span><span><i class="tarp-reflectance-key"></i>완료: 반사도 전체 생성 확인</span><span>일부: 반사도 일부 생성 · 검증 필요</span><span>? 미확인</span><span>지도: 타프 정사영상 확인</span><span>⊗ 타프 미설치</span>')
     + (mode === 'panel' ? '<span>↗ 공통 뷰어 등록</span>' : '')
     + '<span><i class="cell none" style="height:11px;border-radius:3px"></i>회차 없음</span>'
     + '<span>칸을 선택하면 Photos 등 상세 확인</span>';
