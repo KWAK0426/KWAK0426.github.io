@@ -269,7 +269,9 @@ function renderMatrix(s, mode) {
       c.tip += mosaicTipLine(mosaics, s.mosaics);
       if (mode === 'panel' && !(r.date === '2026-08-24' && r.round === 1)) c.cls += ' has-mosaic';
       c.text = r.date === '2026-08-24' && r.round === 1 ? '자료 유실' : '';
-      cells.push(`<button type="button" class="cell ${c.cls}" data-key="${date}#${n}" aria-label="${esc(`${md(date)} ${n}차 · ${c.label}${mosaics.length ? ' · 공통 뷰어 등록, 누르면 열림' : ''}`)}">${esc(c.text)}`
+      const panelOrtho = mode === 'panel' && !(r.date === '2026-08-24' && r.round === 1);
+      const cellContent = panelOrtho ? '<svg class="ortho-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>' : esc(c.text);
+      cells.push(`<button type="button" class="cell ${c.cls}" data-key="${date}#${n}" aria-label="${esc(`${md(date)} ${n}차 · ${c.label}${panelOrtho ? ' · 패널 정사영상 있음, 사용자 지정' : ''}${mosaics.length ? ' · 공통 뷰어 등록, 누르면 열림' : ''}`)}">${cellContent}`
         + `${c.flag ? '<span class="flag" aria-hidden="true"></span>' : ''}${c.sel ? '<span class="sel" aria-hidden="true"></span>' : ''}${mosaics.length ? '<span class="mz" aria-hidden="true">↗</span>' : ''}</button>`);
     }
   }

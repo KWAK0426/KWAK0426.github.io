@@ -301,7 +301,7 @@ h1, h2, h3, p { margin: 0; }
   .cell.complete, .cell.partial, .cell.empty { border: 1px solid CanvasText; }
 }
 
-/* 회차 칸: 공통 뷰어 영상 존재를 초록으로 표시 */
+/* 회차 칸: 사용자 지정 패널 정사영상 상태를 초록으로 표시 */
 #matrix .cell.complete, #matrix .cell.partial, #matrix .cell.tarp-present, #matrix .cell.notmade { background: var(--st-empty); color: var(--text-2); }
 #matrix .cell.has-mosaic { background: var(--st-complete); color: var(--on-st); box-shadow: none; }
 
@@ -312,3 +312,5 @@ h1, h2, h3, p { margin: 0; }
 #photos-details th, #photos-details td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line); }
 
 .matrix .cell.none { background: transparent; }
+
+.ortho-icon { display: inline-block; width: 18px; height: 18px; vertical-align: middle; }
