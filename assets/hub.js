@@ -1,9 +1,7 @@
-// 연구 현황 통합 페이지: 업무 게시판(data.json)과 드론 현황판(summary.json)을 읽어 요약한다.
-// 두 자료는 따로 불러오며, 하나가 실패해도 다른 쪽은 그대로 보여 준다.
+// 드론 관측자료 연구 현황 요약.
 
 const LIVE_HOST = 'kwak0426.github.io';
 const BASE = location.hostname === LIVE_HOST ? '' : 'https://kwak0426.github.io';
-const BOARD = `${BASE}/work-board/`;
 const DRONE = 'drone/';
 const HORIZON_DAYS = 14;
 const STALE_DAYS = 7;
@@ -36,69 +34,12 @@ const stamp = (iso) => {
 const ddayText = (left) => (left === 0 ? '오늘' : left > 0 ? `D-${left}` : `${-left}일 지남`);
 
 const today = kstToday();
-const state = { board: null, drone: null };
+const state = { drone: null };
 
 async function getJson(url) {
   const res = await fetch(url, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   return res.json();
-}
-
-// ---- 일정·업무 ---------------------------------------------------------------
-async function loadBoard() {
-  const [site, rules] = await Promise.all([getJson(BOARD + 'data.json'), import(BOARD + 'shared.js')]);
-  const t0 = rules.todayKst();
-  const tasks = (site.tasks ?? []).map((t) => ({ ...t, derived: rules.derive(t, t.latest_review ?? null, t0) }));
-  const active = tasks.filter((t) => rules.ACTIVE_STATUSES.includes(t.status));
-  const until = addDays(t0, HORIZON_DAYS);
-  const items = [];
-  for (const e of site.events ?? []) {
-    const start = e.start_date ?? e.date;
-    const end = e.end_date ?? start;
-    if (!start || end < t0 || start > until) continue;
-    const ongoing = start < t0;
-    items.push({ date: ongoing ? t0 : start, title: e.title, tag: EVENT_KIND[e.kind] ?? '일정', task: false,
-      meta: [ongoing || end !== start ? `${md(start)}~${md(end)}` : '', e.all_day ? '' : e.start_time, e.location].filter(Boolean).join(' · ') });
-  }
-  const projects = new Map((site.projects ?? []).map((p) => [p.id, p]));
-  for (const t of active) {
-    const due = t.derived.effective_due;
-    if (!due || due.date > until) continue;
-    items.push({ date: due.date, title: t.title, tag: due.label, task: true,
-      meta: [t.task_code, projects.get(t.project_id)?.title, rules.STATUS[t.status]].filter(Boolean).join(' · ') });
-  }
-  items.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.task - b.task));
-  return {
-    site, rules, items,
-    owner: site.owner_name,
-    generated: site.generated_at,
-    active: active.length,
-    inProgress: active.filter((t) => t.status === 'in_progress').length,
-    overdue: active.filter((t) => t.derived.due_flag === 'overdue').length,
-    soon: active.filter((t) => t.derived.due_flag === 'upcoming').length,
-    unseenMail: (site.mails ?? []).filter((m) => !m.hidden && !m.seen).length,
-    projects: (site.projects ?? []).filter((p) => p.status === 'active'),
-    events: site.events ?? [],
-  };
-}
-
-function renderBoard(b) {
-  $('#board-link').href = BOARD;
-  $('#board-tiles').innerHTML = [
-    tile('진행 중 업무', b.active, '건', `작업 중 ${b.inProgress}건`),
-    tile('기한 경과', b.overdue, '건', '내 마감·확인된 기한 기준', b.overdue ? 'alert' : ''),
-    tile(`${b.rules.UPCOMING_DAYS}일 안 마감`, b.soon, '건', '진행 중 업무', b.soon ? 'soon' : ''),
-    tile('확인 안 한 메일', b.unseenMail, '건', '게시된 목록 기준'),
-  ].join('');
-  $('#agenda').innerHTML = b.items.length
-    ? b.items.slice(0, 8).map((it) => {
-      const left = diffDays(today, it.date);
-      return `<li><div class="when"><b>${md(it.date)}</b><span>${weekday(it.date)}요일</span></div>
-        <div class="what"><div class="title">${esc(it.title)}</div><div class="meta"><span class="tag ${it.task ? 'task' : ''}">${esc(it.tag)}</span>${esc(it.meta)}</div></div>
-        <span class="dday ${left === 0 ? 'today' : left < 0 ? 'late' : ''}">${ddayText(left)}</span></li>`;
-    }).join('') + (b.items.length > 8 ? `<li class="empty"><a href="${BOARD}#/calendar">${b.items.length - 8}건 더 보기</a></li>` : '')
-    : `<li class="empty"><b>${HORIZON_DAYS}일 안에 등록된 일정·마감이 없습니다</b>업무 게시판에서 일정을 게시하면 여기에 함께 표시됩니다.</li>`;
-  $('#projects').innerHTML = b.projects.map((p) => `<span class="chip"><b>${esc(p.code ?? '')}</b>${esc(p.title)}</span>`).join('');
 }
 
 // ---- 드론 데이터 ---------------------------------------------------------------
@@ -226,7 +167,7 @@ function setupDroneFilters(s) {
 // ---- 회차 행렬: 패널/타프 반사도 전환. 회차 구성(1~6차, 초과 칸 없음)은 두 모드가 같다 ----
 const MODE_CAP = {
   panel: '패널 Photos 수는 회차 상세에서 확인 · 초록 칸은 사용자 지정 정사영상 있음 · 뷰어 등록은 별도',
-  tarp: '주황 △: 처리 대상 · 방사보정 확인 여부는 회차 선택 · 초록 칸: 반사도 전체 생성 확인',
+  tarp: '주황 △: 처리 대상 · 방사보정 확인 여부는 회차 선택 · 초록: 포화 또는 반사도 영상 생성 확인 · 세부 상태는 회차 선택',
 };
 const SKY_ROUNDS = { '2026-07-13': 5, '2026-07-14': 6, '2026-07-31': 6, '2026-08-26': 6, '2026-08-27': 5, '2026-09-22': 6 };
 const BACKUP_NOTES = { '2026-08-26': '1·3차 자료 수신 · 2·4·5·6차는 기상 문제로 자료 미수신 (사용자 확인) · 수신 여부는 다른 회차의 기상 상태를 뜻하지 않음' };
@@ -244,8 +185,8 @@ const TARP_PROCESSING = {
   '2026-07-31#5': { radiance: 7960, radianceRunComplete: true, note: '원영상 포화 픽셀 검출 · 타프 ROI 포화 여부 미확인.' },
   '2026-08-24#2': { radiance: 3235 },
   '2026-09-08#1': { radiance: 7110, radianceRunComplete: true },
-  '2026-09-08#2': { radiance: 7370, radianceRunComplete: true, reflectance: 'partial', note: '별도 6밴드 반사도 산출물 확인. 통합 실행 중단·실패 기록, 전체 완료 미확인.' },
-  '2026-09-08#3': { radiance: 7330, radianceRunComplete: true, reflectance: 'partial', note: 'ELC 적용 완료 기록과 반사도 TIFF 5,068개 확인. 회차 전체 완결성과 품질 미확인.' },
+  '2026-09-08#2': { radiance: 7370, radianceRunComplete: true, reflectance: 'partial', displayGenerated: true, note: '별도 6밴드 반사도 산출물 확인. 통합 실행 중단·실패 기록, 전체 완료 미확인.' },
+  '2026-09-08#3': { radiance: 7330, radianceRunComplete: true, reflectance: 'partial', displayGenerated: true, saturated: true, note: 'IMG_0627 흰색 타프 ROI 포화 확인. 반사도 TIFF 5,068개 확인 · 전체 완결성과 품질 미확인. 누락 밴드의 패널 반사도 대체 예정.' },
   '2026-09-08#4': { radiance: 6240, radianceRunComplete: true },
   '2026-09-21#3': { radiance: 8950, radianceRunComplete: true, note: '센서 A·B 각각 4,475개 처리 완료 기록. 물리 파장과 반사도 정확도는 별도 검증.' },
   '2026-09-21#4': { radiance: 8680, radianceRunComplete: true, note: '센서 A·B 각각 4,340개 처리 완료 기록. 물리 파장과 반사도 정확도는 별도 검증.' },
@@ -268,11 +209,11 @@ function cellFor(r, mode) {
     };
   }
   const p = TARP_PROCESSING[`${r.date}#${r.round}`] || {};
-  const finished = p.reflectance === 'complete';
-  const stage = finished ? '반사도 생성 확인' : p.reflectance === 'partial' ? '방사보정 확인 · 반사도 산출물 검토 중' : p.radiance ? '방사보정 TIFF 확인 · 반사도 미확인' : '방사보정·반사도 미확인';
+  const finished = p.reflectance === 'complete' || p.displayGenerated === true || p.saturated === true;
+  const stage = p.displayGenerated ? '반사도 영상 생성 확인 · 완결성 및 품질 별도' : p.saturated ? '타프 포화 확인 · 반사도 미확인' : finished ? '반사도 생성 확인' : p.reflectance === 'partial' ? '방사보정 확인 · 반사도 산출물 검토 중' : p.radiance ? '방사보정 TIFF 확인 · 반사도 미확인' : '방사보정·반사도 미확인';
   return {
     cls: finished ? 'tarp-reflectance' : p.radiance ? 'tarp-radiance' : 'tarp-pending',
-    flag: false, sel: false, text: finished ? '완료' : '△',
+    flag: false, sel: false, text: p.saturated ? '포화' : finished ? '생성' : '△',
     ortho: p.ortho === true, saturated: p.saturated === true, label: stage + (p.saturated ? ' · 일부 밴드 포화' : ''), tip: tarpTip(r),
   };
 }
@@ -339,7 +280,7 @@ function renderMatrix(s, mode) {
   }).join('');
   $('#photos-details').innerHTML = `<summary>${mode === 'panel' ? '패널' : '타프'} Photos 상세보기</summary><div class="table-scroll"><table><thead><tr><th>날짜 · 회차</th><th>Photos</th></tr></thead><tbody>${photoRows}</tbody></table></div>`;
   $('#mode-cap').textContent = MODE_CAP[mode];
-  $('#matrix-legend').innerHTML = (mode === 'panel' ? '<span><i style="background:var(--st-complete)"></i>패널 정사영상 있음 · 사용자 지정</span>' : '<span><i class="tarp-radiance-key"></i>주황 △ 처리 대상 · 방사보정 확인 여부는 회차 선택</span><span><i class="tarp-reflectance-key"></i>완료: 반사도 전체 생성 확인</span><span><i class="tarp-reflectance-key"></i>포화 꼬리표: 일부 밴드 포화 (완료 아님)</span><span>지도: 타프 정사영상 확인</span><span>⊗ 타프 미설치</span>')
+  $('#matrix-legend').innerHTML = (mode === 'panel' ? '<span><i style="background:var(--st-complete)"></i>패널 정사영상 있음 · 사용자 지정</span>' : '<span><i class="tarp-radiance-key"></i>주황 △ 처리 대상 · 방사보정 확인 여부는 회차 선택</span><span><i class="tarp-reflectance-key"></i>초록: 포화 또는 반사도 영상 생성 · 세부 상태 확인</span><span><i class="tarp-reflectance-key"></i>포화 꼬리표: 일부 밴드 포화 (완료 아님)</span><span>지도: 타프 정사영상 확인</span><span>⊗ 타프 미설치</span>')
     + (mode === 'panel' ? '<span>↗ 공통 뷰어 등록</span>' : '')
     + '<span>빈 자리 = 회차 없음</span>'
     + '<span>칸을 선택하면 Photos 등 상세 확인</span>';
@@ -390,12 +331,7 @@ function failCard(where, what, err) {
 
 function renderHero() {
   const parts = [];
-  const b = state.board, s = state.drone;
-  if (b) {
-    parts.push(`진행 중 업무 <b>${b.active}건</b>${b.overdue ? `, 기한 경과 <b>${b.overdue}건</b>` : ''}`);
-    const week = b.items.filter((it) => !it.task && diffDays(today, it.date) <= 7).length;
-    parts.push(`이번 주 일정 <b>${week}건</b>`);
-  }
+  const s = state.drone;
   if (s) parts.push(`부산 강서구 논 드론 관측 <b>${s.totals.rounds}회차</b> 중 3종 자료 <b>${s.totals.complete}회차</b>`);
   $('#hero-sum').innerHTML = parts.length ? parts.join(' · ') + '.' : '현황 자료를 불러오지 못했습니다.';
   const chip = (name, iso, verb, ok) => {
@@ -403,14 +339,14 @@ function renderHero() {
     const age = diffDays(new Date(iso).toISOString().slice(0, 10), today);
     return `<span class="chip ${age > STALE_DAYS ? 'stale' : ''}"><i></i>${name} · ${stamp(iso)} ${verb}${age > STALE_DAYS ? ` · ${age}일 전` : ''}</span>`;
   };
-  $('#sources').innerHTML = chip('업무 게시판', b?.generated, '게시', !!b) + chip('드론 현황판', s?.published_at_iso, '발행', !!s);
+  $('#sources').innerHTML = chip('드론 현황판', s?.published_at_iso, '발행', !!s);
 }
 
 // ---- 타임라인 ---------------------------------------------------------------
 function renderTimeline() {
-  const s = state.drone, b = state.board;
+  const s = state.drone;
   const droneDates = s ? s.dates.map((d) => ({ date: d, n: s.fixed_round_counts[d] })) : [];
-  const events = (b?.events ?? []).map((e) => ({ date: e.start_date ?? e.date, title: e.title, kind: EVENT_KIND[e.kind] ?? '일정' })).filter((e) => e.date);
+  const events = [];
   const all = [...droneDates.map((x) => x.date), ...events.map((x) => x.date), today];
   const first = all.reduce((a, c) => (c < a ? c : a)).slice(0, 7) + '-01';
   const lastDay = all.reduce((a, c) => (c > a ? c : a), addDays(today, 45));
@@ -447,15 +383,11 @@ function renderTimeline() {
     el.addEventListener('blur', hideTip);
   });
   $('#timeline-legend').innerHTML = '<span><i style="background:var(--drone);border-radius:50%"></i>부산 강서구 논 드론 관측일 (크기 = 회차 수)</span>'
-    + (events.length ? '<span><i style="background:var(--accent)"></i>게시판 일정</span>' : '<span class="muted">게시판 일정 없음</span>');
+    ;
 }
 
 function renderLinks() {
   const links = [
-    ['board', '☑', '오늘 할 일', '업무 게시판 · 오늘', `${BOARD}#/today`],
-    ['board', '▦', '달력', '업무 게시판 · 일정·마감', `${BOARD}#/calendar`],
-    ['board', '≡', '전체 업무', '업무 게시판 · 진행 상태', `${BOARD}#/tasks`],
-    ['board', '✉', '받은 메일', '업무 게시판 · 회신 상태', `${BOARD}#/mail`],
     ['drone', '◫', '드론 관측자료 현황판', '날짜·회차별 상세 (공개본)', DRONE],
     ['drone', '{ }', '드론 요약 자료', 'summary.json · 경로·좌표 없음', DRONE + 'summary.json'],
   ];
@@ -489,8 +421,7 @@ $('#theme-btn').addEventListener('click', () => {
   try { localStorage.setItem('hub-theme', next); } catch (e) { /* 저장 불가해도 화면은 바뀜 */ }
 });
 
-const [board, drone] = await Promise.allSettled([loadBoard(), loadDrone()]);
-if (board.status === 'fulfilled') { state.board = board.value; renderBoard(state.board); } else { failCard('#board-tiles', '업무 게시판 자료', board.reason); $('#agenda').innerHTML = ''; }
+const [drone] = await Promise.allSettled([loadDrone()]);
 if (drone.status === 'fulfilled') { state.drone = drone.value; renderDrone(state.drone); } else { failCard('#drone-tiles', '드론 현황 요약', drone.reason); }
 renderHero();
 renderTimeline();
