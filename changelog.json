@@ -2,6 +2,19 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "695cc7c",
+   "time": "2026-12-17 16:21",
+   "date": "2026-12-17",
+   "weekday": "목",
+   "pc": "이전 기록",
+   "title": "Update research dashboard layout and tarp progress",
+   "files": [
+    "assets/hub.css",
+    "assets/hub.js",
+    "index.html"
+   ]
+  },
+  {
    "sha": "b5b8c9b",
    "time": "2026-12-17 16:15",
    "date": "2026-12-17",
@@ -353,17 +366,6 @@
     "drone/index.html",
     "drone/summary.json",
     "index.html"
-   ]
-  },
-  {
-   "sha": "6f67fd2",
-   "time": "2026-12-03 12:40",
-   "date": "2026-12-03",
-   "weekday": "목",
-   "pc": "이전 기록",
-   "title": "Assign Yeongdeok observations to agricultural satellite center",
-   "files": [
-    "drone/index.html"
    ]
   }
  ]

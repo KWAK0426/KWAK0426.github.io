@@ -11,6 +11,8 @@
 
 ## 2026-12-17 (목)
 
+- **16:21** · 이전 기록 · Update research dashboard layout and tarp progress  
+  `assets/hub.css`, `assets/hub.js`, `index.html` (695cc7c)
 - **16:15** · GitHub 웹 · 회차 범례 캐시 갱신  
   `index.html` (b5b8c9b)
 - **16:11** · GitHub 웹 · 회차 없는 자리 테두리 제거  
