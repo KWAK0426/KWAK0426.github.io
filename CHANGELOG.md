@@ -11,6 +11,8 @@
 
 ## 2026-12-17 (목)
 
+- **16:46** · 이전 기록 · Update tarp saturation and remove work-board content  
+  `assets/hub.js`, `index.html` (bb3a266)
 - **16:30** · 이전 기록 · Link drone summary to observation hub  
   `assets/hub.js`, `index.html` (bc937f0)
 - **16:27** · 이전 기록 · Unify target round symbols and clarify saturation evidence  
