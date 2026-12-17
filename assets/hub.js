@@ -110,7 +110,7 @@ async function loadMosaics() {
     const catalog = await getJson(MOSAIC + 'catalog.json');
     const map = new Map();
     for (const o of catalog.observations ?? []) {
-      if (o.project === 'gimhae-paddy' && o.date && Number.isInteger(o.round)) {
+      if (o.project === 'gimhae-paddy' && ['RGB', 'RE'].includes(o.kind) && o.date && Number.isInteger(o.round)) {
         const key = `${o.date}#${o.round}`;
         map.set(key, [...(map.get(key) ?? []), o]);
       }
@@ -185,20 +185,22 @@ function setupDroneFilters(s) {
         const byRound = new Map(d.rounds.map((r) => [r.round, r]));
         return [`<div class="mx-date">${md(d.date)}<small>${esc(d.date.slice(0, 4))}</small></div>`, ...[1, 2, 3, 4, 5, 6].map((n) => {
           const r = byRound.get(n);
-          if (d.round_count && n > d.round_count) return `<div class="cell none" role="gridcell" aria-label="${n}${esc(d.kind)}: 회차 없음">없음</div>`;
+          const skyCount = d.observer === '농업위성센터' ? SKY_ROUNDS[d.date] : null;
+          if ((d.round_count && n > d.round_count) || (skyCount && n > skyCount)) return `<div class="cell none" role="gridcell" aria-label="${n}차: 빈칸"></div>`;
           const complete = r && r.photos != null && r.dem === true && r.gps === true;
           const partial = r && !complete && (r.photos != null || r.dem === true || r.gps === true || r.products === true || r.raw === true);
           const cls = complete ? 'complete' : partial ? 'partial' : 'empty';
-          const label = r?.photos == null ? (r?.products ? '산출물' : r?.raw ? '원자료' : '미확인') : num(r.photos);
-          const description = `${d.date} ${n}${d.kind}${r?.products ? ' · 분석 산출물 확인' : ''}${r?.raw ? ' · 원자료 백업 확인' : ''} · Photos ${r?.photos == null ? '미확인' : num(r.photos) + '장'} · DEM ${val(r?.dem)} · GPS ${val(r?.gps)}`;
+          const isBackup = (BACKUP_SETS[d.date] || []).includes(n) && d.observer === '농업위성센터';
+          const label = isBackup ? '원자료' : (r?.products ? '산출물' : r?.raw ? '원자료' : '');
+          const description = `${d.date} ${n}${d.kind}${isBackup ? ' · 백업 파일명에 해당 세트 확인, 회차 대응 별도 확인' : ''}${r?.products ? ' · 분석 산출물 확인' : ''}${r?.raw ? ' · 원자료 백업 확인' : ''} · Photos ${r?.photos == null ? '미확인' : num(r.photos) + '장'} · DEM ${val(r?.dem)} · GPS ${val(r?.gps)}`;
           return `<div class="cell ${cls}" style="display:grid;place-items:center;cursor:default" role="gridcell" aria-label="${esc(description)}" title="${esc(description)}">${esc(label)}</div>`;
         })].join('');
       }).join('');
       const details = dates.map((d) => {
         const rows = d.rounds.map((r) => `<tr><td>${r.round}${esc(d.kind)}</td><td>${r.photos == null ? '미확인' : `${num(r.photos)}장`}</td><td>${val(r.dem)}</td><td>${val(r.gps)}</td></tr>`).join('');
-        return `<details><summary>${esc(d.date)} · ${esc(d.observer)} · 회차별 상세</summary><p>${esc(d.note)}</p><table><thead><tr><th>${esc(d.kind)}</th><th>Photos</th><th>DEM</th><th>GPS</th></tr></thead><tbody>${rows}</tbody></table></details>`;
+        return `<details><summary>${esc(d.date)} · ${esc(d.observer)} · 회차별 상세</summary><p>${esc(d.note)}</p>${d.observer === '농업위성센터' && SKY_ROUNDS[d.date] ? `<p>하늘사진 기록: 1~${SKY_ROUNDS[d.date]}차 · 사진 차수와 백업 세트의 대응은 별도 확인</p>` : ''}<table><thead><tr><th>${esc(d.kind)}</th><th>Photos</th><th>DEM</th><th>GPS</th></tr></thead><tbody>${rows}</tbody></table></details>`;
       }).join('');
-      return `<section class="other-dataset"><h3>${esc(dates[0].site)} · ${esc([...new Set(dates.map((d) => d.observer))].join(' · '))}</h3><p class="mode-cap">칸 숫자 = Photos 수 · 산출물 = 분석 결과 · 원자료 = 백업 확인${new Set(dates.map((d) => d.observer)).size > 1 ? ' · 관측자는 날짜별 상세 참고' : ''}</p><div class="matrix" role="grid" aria-label="${esc(dates[0].site)} 날짜·회차별 자료 현황">${headings}${cells}</div><div class="legend"><span><i style="background:var(--st-complete)"></i>Photos·DEM·GPS 있음</span><span><i style="background:var(--st-partial)"></i>일부 확인</span><span><i style="background:var(--st-empty)"></i>미확인</span><span><i class="cell none" style="height:11px;border-radius:3px"></i>회차 없음</span></div>${details}</section>`;
+      return `<section class="other-dataset"><h3>${esc(dates[0].site)} · ${esc([...new Set(dates.map((d) => d.observer))].join(' · '))}</h3><p class="mode-cap">Photos 수는 아래 상세보기 · 산출물 = 분석 결과 · 원자료 = 백업 세트 확인${new Set(dates.map((d) => d.observer)).size > 1 ? ' · 관측자는 날짜별 상세 참고' : ''}</p><div class="matrix" role="grid" aria-label="${esc(dates[0].site)} 날짜·회차별 자료 현황">${headings}${cells}</div><div class="legend"><span>원자료 = 백업 세트 확인</span><span>빈칸 = 회차 자료 미표시</span><span><i class="cell none" style="height:11px;border-radius:3px"></i>회차 밖</span></div>${details}</section>`;
     }).join('') || (matches.length ? '' : `<p class="drone-empty">관측 날짜와 회차 수가 아직 확인되지 않았습니다.</p><div class="matrix" role="grid" aria-label="관측 날짜 및 회차 미확인"><div class="mx-h"></div>${[1,2,3,4,5,6].map(n => `<div class="mx-h">${n}차</div>`).join('')}<div class="mx-date">날짜<small>미확인</small></div>${[1,2,3,4,5,6].map(() => '<div class="cell empty" style="display:grid;place-items:center;cursor:default">미확인</div>').join('')}</div>`);
     const hash = new URLSearchParams({ cover: cover.value, observer: observer.value, site: site.value });
     $('#drone-detail-link').href = `${DRONE}#${hash}`;
@@ -218,14 +220,12 @@ function setupDroneFilters(s) {
 
 // ---- 회차 행렬: 패널/타프 반사도 전환. 회차 구성(1~6차, 초과 칸 없음)은 두 모드가 같다 ----
 const MODE_CAP = {
-  panel: '패널 반사도 Photos 기준 · 칸 숫자 = Photos 수',
-  tarp: '타프 반사도 Photos 기준 · 옛 기록(9/30·10/6) · 드라이브 재조사 전',
+  panel: '패널 Photos 수는 회차 상세에서 확인 · 초록 칸은 사용자 지정 정사영상 있음 · 뷰어 등록은 별도',
+  tarp: '타프 Photos 수는 회차 상세에서 확인 · 정사영상 여부는 보정 종류별 확인 필요',
 };
+const SKY_ROUNDS = { '2026-07-13': 5, '2026-07-14': 6, '2026-07-31': 6, '2026-08-26': 6, '2026-08-27': 5, '2026-09-22': 6 };
+const BACKUP_SETS = { '2026-07-13': [1,2,3,4,5], '2026-08-26': [1,3], '2026-08-27': [1,2,3,4,5], '2026-09-22': [1,2,3,4,5,6] };
 const TARP_STATE = { present: '타프 Photos 있음', notmade: '미생성 (확인됨)', unknown: '미확인' };
-const MODE_LEGEND = {
-  panel: [['var(--st-complete)', '3종 있음'], ['var(--st-partial)', '일부 있음'], ['var(--st-empty)', '자료 미확인']],
-  tarp: [['var(--drone)', '타프 Photos 있음'], ['outline', '미생성 (확인됨)'], ['var(--st-empty)', '미확인']],
-};
 const srcLabel = (k) => (k ? ` (${+k.slice(0, 2)}/${+k.slice(2)} 기록)` : '');
 
 function cellFor(r, mode) {
@@ -263,13 +263,14 @@ function renderMatrix(s, mode) {
     cells.push(`<div class="mx-date">${md(date)}<small>${count}회차</small></div>`);
     for (let n = 1; n <= 6; n++) {
       const r = byKey.get(`${date}#${n}`);
-      if (!r) { cells.push(`<div class="cell none" aria-label="${md(date)} ${n}차: 회차 없음">없음</div>`); continue; }
+      if (!r) { cells.push(`<div class="cell none" aria-label="${md(date)} ${n}차: 회차 없음"></div>`); continue; }
       const c = cellFor(r, mode);
       const mosaics = s.mosaics?.get(`${date}#${n}`) ?? [];
       c.tip += mosaicTipLine(mosaics, s.mosaics);
-      if (mosaics.length) c.cls += ' has-mosaic';
-      cells.push(`<button type="button" class="cell ${c.cls}" data-key="${date}#${n}" aria-label="${esc(`${md(date)} ${n}차 · ${c.label}${mosaics.length ? ' · 누르면 모자이크 뷰어 열림' : ''}`)}">${esc(c.text)}`
-        + `${c.flag ? '<span class="flag" aria-hidden="true"></span>' : ''}${c.sel ? '<span class="sel" aria-hidden="true"></span>' : ''}${mosaics.length ? '<span class="mz" aria-hidden="true">◩</span>' : ''}</button>`);
+      if (mode === 'panel' && !(r.date === '2026-08-24' && r.round === 1)) c.cls += ' has-mosaic';
+      c.text = r.date === '2026-08-24' && r.round === 1 ? '자료 유실' : '';
+      cells.push(`<button type="button" class="cell ${c.cls}" data-key="${date}#${n}" aria-label="${esc(`${md(date)} ${n}차 · ${c.label}${mosaics.length ? ' · 공통 뷰어 등록, 누르면 열림' : ''}`)}">${esc(c.text)}`
+        + `${c.flag ? '<span class="flag" aria-hidden="true"></span>' : ''}${c.sel ? '<span class="sel" aria-hidden="true"></span>' : ''}${mosaics.length ? '<span class="mz" aria-hidden="true">↗</span>' : ''}</button>`);
     }
   }
   const mx = $('#matrix');
@@ -283,15 +284,19 @@ function renderMatrix(s, mode) {
     el.addEventListener('pointerleave', hideTip);
     el.addEventListener('blur', hideTip);
     if (mosaics.length) el.addEventListener('click', () => { location.href = mosaicUrl(mosaics.find((o) => o.kind === 'RGB') ?? mosaics[0]); });
-    else el.classList.add('no-link');
+    else { el.classList.add('no-link'); el.addEventListener('click', show); }
   });
+  const photoRows = s.rounds.map((r) => {
+    const count = r.date === '2026-08-24' && r.round === 1 ? '자료 유실'
+      : mode === 'panel' ? r.photo_label : r.tarp.state === 'present' ? num(r.tarp.photos) + '장' : TARP_STATE[r.tarp.state];
+    return `<tr><td>${esc(r.date)} · ${r.round}차</td><td>${esc(count)}</td></tr>`;
+  }).join('');
+  $('#photos-details').innerHTML = `<summary>${mode === 'panel' ? '패널' : '타프'} Photos 상세보기</summary><div class="table-scroll"><table><thead><tr><th>날짜 · 회차</th><th>Photos</th></tr></thead><tbody>${photoRows}</tbody></table></div>`;
   $('#mode-cap').textContent = MODE_CAP[mode];
-  $('#matrix-legend').innerHTML = MODE_LEGEND[mode].map(([c, l]) => `<span><i ${c === 'outline' ? 'class="outline"' : `style="background:${c}"`}></i>${l}</span>`).join('')
+  $('#matrix-legend').innerHTML = (mode === 'panel' ? '<span><i style="background:var(--st-complete)"></i>패널 정사영상 있음 · 사용자 지정</span>' : '<span>타프 정사영상 등록 상태 별도 확인</span>')
+    + '<span>↗ 공통 뷰어 등록</span>'
     + '<span><i class="cell none" style="height:11px;border-radius:3px"></i>회차 없음</span>'
-    + `<span><b class="mz-key" aria-hidden="true">◩</b>모자이크 뷰어 있음 · 누르면 열림${s.mosaics && !s.mosaics.size ? ' (아직 등록된 회차 없음)' : ''}</span>`
-    + (mode === 'panel'
-      ? '<span><i style="background:var(--bad);border-radius:50%;width:7px;height:7px"></i>접근 오류 · 일부만 읽힘</span>'
-      : '<span><i style="background:var(--drone);width:7px;height:7px;border-radius:2px"></i>타프 선정 기록 있음</span>');
+    + '<span>칸을 선택하면 Photos 등 상세 확인</span>';
 }
 
 function mosaicTipLine(list, all) {

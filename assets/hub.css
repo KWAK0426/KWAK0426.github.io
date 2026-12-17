@@ -300,3 +300,15 @@ h1, h2, h3, p { margin: 0; }
 @media (forced-colors: active) {
   .cell.complete, .cell.partial, .cell.empty { border: 1px solid CanvasText; }
 }
+
+/* 회차 칸: 공통 뷰어 영상 존재를 초록으로 표시 */
+#matrix .cell.complete, #matrix .cell.partial, #matrix .cell.tarp-present, #matrix .cell.notmade { background: var(--st-empty); color: var(--text-2); }
+#matrix .cell.has-mosaic { background: var(--st-complete); color: var(--on-st); box-shadow: none; }
+
+.other-dataset .cell.complete, .other-dataset .cell.partial { background: var(--st-empty); color: var(--text-2); }
+#photos-details { margin: 10px 0; font-size: 13px; }
+#photos-details summary { cursor: pointer; }
+#photos-details table { width: 100%; border-collapse: collapse; }
+#photos-details th, #photos-details td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+
+.matrix .cell.none { background: transparent; }
