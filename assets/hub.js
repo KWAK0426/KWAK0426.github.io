@@ -226,7 +226,7 @@ function setupDroneFilters(s) {
 // ---- 회차 행렬: 패널/타프 반사도 전환. 회차 구성(1~6차, 초과 칸 없음)은 두 모드가 같다 ----
 const MODE_CAP = {
   panel: '패널 Photos 수는 회차 상세에서 확인 · 초록 칸은 사용자 지정 정사영상 있음 · 뷰어 등록은 별도',
-  tarp: '주황: 처리 회차 · △ 방사보정 확인 · ? 미확인 · 초록 칸: 반사도 전체 생성 확인',
+  tarp: '주황 △: 처리 대상 · 방사보정 확인 여부는 회차 선택 · 초록 칸: 반사도 전체 생성 확인',
 };
 const SKY_ROUNDS = { '2026-07-13': 5, '2026-07-14': 6, '2026-07-31': 6, '2026-08-26': 6, '2026-08-27': 5, '2026-09-22': 6 };
 const BACKUP_NOTES = { '2026-08-26': '1·3차 자료 수신 · 2·4·5·6차는 기상 문제로 자료 미수신 (사용자 확인) · 수신 여부는 다른 회차의 기상 상태를 뜻하지 않음' };
@@ -238,10 +238,10 @@ const TARP_PROCESSING = {
   '2026-07-16#2': { radiance: 8680, radianceRunComplete: true },
   '2026-07-16#3': { radiance: 9070, radianceRunComplete: true },
   '2026-07-31#1': { radiance: 6990, radianceRunComplete: true, saturated: true, note: '기준 영상 IMG_0645의 타프 ROI에서 일부 밴드 포화 확인. 누락 밴드는 패널 반사도로 대체할 예정이며, 적용 및 검증은 미완료.' },
-  '2026-07-31#2': { radiance: 7670, radianceRunComplete: true, reflectance: 'partial', note: 'ELC TIFF 4,660개 확인. 기존 결과 오류 및 수정본 재검증 필요.' },
-  '2026-07-31#3': { radiance: 7310, radianceRunComplete: true },
+  '2026-07-31#2': { radiance: 7670, radianceRunComplete: true, reflectance: 'partial', note: 'ELC TIFF 4,660개 확인. 기존 결과 오류 및 수정본 재검증 필요. 원영상 포화 픽셀 검출 · 타프 ROI 포화 여부 미확인.' },
+  '2026-07-31#3': { radiance: 7310, radianceRunComplete: true, note: '원영상 포화 픽셀 검출 · 타프 ROI 포화 여부 미확인.' },
   '2026-07-31#4': { radiance: 5750, radianceRunComplete: true },
-  '2026-07-31#5': { radiance: 7960, radianceRunComplete: true },
+  '2026-07-31#5': { radiance: 7960, radianceRunComplete: true, note: '원영상 포화 픽셀 검출 · 타프 ROI 포화 여부 미확인.' },
   '2026-08-24#2': { radiance: 3235 },
   '2026-09-08#1': { radiance: 7110, radianceRunComplete: true },
   '2026-09-08#2': { radiance: 7370, radianceRunComplete: true, reflectance: 'partial', note: '별도 6밴드 반사도 산출물 확인. 통합 실행 중단·실패 기록, 전체 완료 미확인.' },
@@ -272,7 +272,7 @@ function cellFor(r, mode) {
   const stage = finished ? '반사도 생성 확인' : p.reflectance === 'partial' ? '방사보정 확인 · 반사도 산출물 검토 중' : p.radiance ? '방사보정 TIFF 확인 · 반사도 미확인' : '방사보정·반사도 미확인';
   return {
     cls: finished ? 'tarp-reflectance' : p.radiance ? 'tarp-radiance' : 'tarp-pending',
-    flag: false, sel: false, text: finished ? '완료' : p.radiance ? '△' : '?',
+    flag: false, sel: false, text: finished ? '완료' : '△',
     ortho: p.ortho === true, saturated: p.saturated === true, label: stage + (p.saturated ? ' · 일부 밴드 포화' : ''), tip: tarpTip(r),
   };
 }
@@ -339,7 +339,7 @@ function renderMatrix(s, mode) {
   }).join('');
   $('#photos-details').innerHTML = `<summary>${mode === 'panel' ? '패널' : '타프'} Photos 상세보기</summary><div class="table-scroll"><table><thead><tr><th>날짜 · 회차</th><th>Photos</th></tr></thead><tbody>${photoRows}</tbody></table></div>`;
   $('#mode-cap').textContent = MODE_CAP[mode];
-  $('#matrix-legend').innerHTML = (mode === 'panel' ? '<span><i style="background:var(--st-complete)"></i>패널 정사영상 있음 · 사용자 지정</span>' : '<span><i class="tarp-radiance-key"></i>주황: 처리 회차 · △ 방사보정 확인 · ? 미확인</span><span><i class="tarp-reflectance-key"></i>완료: 반사도 전체 생성 확인</span><span><i class="tarp-reflectance-key"></i>포화 꼬리표: 일부 밴드 포화 (완료 아님)</span><span>지도: 타프 정사영상 확인</span><span>⊗ 타프 미설치</span>')
+  $('#matrix-legend').innerHTML = (mode === 'panel' ? '<span><i style="background:var(--st-complete)"></i>패널 정사영상 있음 · 사용자 지정</span>' : '<span><i class="tarp-radiance-key"></i>주황 △ 처리 대상 · 방사보정 확인 여부는 회차 선택</span><span><i class="tarp-reflectance-key"></i>완료: 반사도 전체 생성 확인</span><span><i class="tarp-reflectance-key"></i>포화 꼬리표: 일부 밴드 포화 (완료 아님)</span><span>지도: 타프 정사영상 확인</span><span>⊗ 타프 미설치</span>')
     + (mode === 'panel' ? '<span>↗ 공통 뷰어 등록</span>' : '')
     + '<span>빈 자리 = 회차 없음</span>'
     + '<span>칸을 선택하면 Photos 등 상세 확인</span>';
