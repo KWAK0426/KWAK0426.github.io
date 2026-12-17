@@ -208,7 +208,7 @@ function setupDroneFilters(s) {
       return `<section class="other-dataset"><h3>${esc(dates[0].site)} · ${esc([...new Set(dates.map((d) => d.observer))].join(' · '))}</h3><p class="mode-cap">Photos 수와 수신 내역은 아래 상세보기 · 산출물 = 분석 결과${new Set(dates.map((d) => d.observer)).size > 1 ? ' · 관측자는 날짜별 상세 참고' : ''}</p><div class="matrix" role="grid" aria-label="${esc(dates[0].site)} 날짜·회차별 자료 현황">${headings}${cells}</div><div class="legend">${dates.some(d => d.observer === '농업위성센터') ? '<span>회색 = 원영상 보유 (사용자 확인)</span>' : ''}<span>⊗ 기상 문제로 자료 미수신</span><span>그 밖의 칸은 기상 상태를 뜻하지 않음</span><span>빈 자리 = 회차 없음</span></div>${details}</section>`;
     }).join('') || (matches.length ? '' : `<p class="drone-empty">관측 날짜와 회차 수가 아직 확인되지 않았습니다.</p><div class="matrix" role="grid" aria-label="관측 날짜 및 회차 미확인"><div class="mx-h"></div>${[1,2,3,4,5,6].map(n => `<div class="mx-h">${n}차</div>`).join('')}<div class="mx-date">날짜<small>미확인</small></div>${[1,2,3,4,5,6].map(() => '<div class="cell empty" style="display:grid;place-items:center;cursor:default">미확인</div>').join('')}</div>`);
     const hash = new URLSearchParams({ cover: cover.value, observer: observer.value, site: site.value });
-    $('#drone-detail-link').href = `${DRONE}#${hash}`;
+    $('#drone-detail-link').href = '/NBAR/site/field_observation.html';
   }
   function sites(preferred = 'all') {
     const names = [...new Set(group().map((d) => d.site))].sort();
@@ -465,7 +465,7 @@ function renderLinks() {
 async function renderPages() {
   const { pages } = await getJson('pages.json');
   const url = (href) => (href.startsWith('/') && href !== '/drone/' ? BASE + href : href.startsWith('/') ? '.' + href : href);
-  $('#pages').innerHTML = pages.filter((p) => p.href !== '/work-board/').map((p) => `<a class="page-card ${esc(p.color ?? 'gray')}" href="${esc(url(p.href))}">
+  $('#pages').innerHTML = pages.filter((p) => !['/work-board/', '/drone/'].includes(p.href)).map((p) => `<a class="page-card ${esc(p.color ?? 'gray')}" href="${esc(url(p.href))}">
     <span class="ic" aria-hidden="true">${esc(p.icon ?? '→')}</span><span><b>${esc(p.title)}</b><span class="d">${esc(p.desc ?? '')}</span></span><span class="go" aria-hidden="true">→</span></a>`).join('');
 }
 
