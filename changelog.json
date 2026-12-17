@@ -2,6 +2,19 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "6510a63",
+   "time": "2026-12-17 15:55",
+   "date": "2026-12-17",
+   "weekday": "목",
+   "pc": "이전 기록",
+   "title": "Show tarp radiance and reflectance progress",
+   "files": [
+    "assets/hub.css",
+    "assets/hub.js",
+    "index.html"
+   ]
+  },
+  {
    "sha": "981b283",
    "time": "2026-12-17 15:49",
    "date": "2026-12-17",
@@ -351,17 +364,6 @@
    "files": [
     "drone/index.html",
     "drone/summary.json"
-   ]
-  },
-  {
-   "sha": "dc973e3",
-   "time": "2026-11-04 22:30",
-   "date": "2026-11-04",
-   "weekday": "수",
-   "pc": "이전 기록",
-   "title": "Dragonball checklist: 전체 view grouped by year first, then line",
-   "files": [
-    "dragonball-figures/index.html"
    ]
   }
  ]

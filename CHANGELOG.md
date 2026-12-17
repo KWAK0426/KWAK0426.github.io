@@ -11,6 +11,8 @@
 
 ## 2026-12-17 (목)
 
+- **15:55** · 이전 기록 · Show tarp radiance and reflectance progress  
+  `assets/hub.css`, `assets/hub.js`, `index.html` (6510a63)
 - **15:49** · 연코 · 타프 미설치와 파일 손상 구분  
   `assets/hub.css`, `assets/hub.js`, `index.html` (981b283)
 - **15:40** · 연코 · 정사영상 회차 칸 지도 아이콘 표시  
