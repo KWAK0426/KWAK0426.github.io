@@ -2,6 +2,19 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "935512e",
+   "time": "2026-12-17 15:37",
+   "date": "2026-12-17",
+   "weekday": "목",
+   "pc": "연코",
+   "title": "회차 정사영상 및 수신 자료 표시",
+   "files": [
+    "assets/hub.css",
+    "assets/hub.js",
+    "index.html"
+   ]
+  },
+  {
    "sha": "a4eb69b",
    "time": "2026-12-03 17:38",
    "date": "2026-12-03",
@@ -346,18 +359,6 @@
    "files": [
     "dragonball-figures/catalog.json",
     "dragonball-figures/index.html"
-   ]
-  },
-  {
-   "sha": "af60dad",
-   "time": "2026-11-03 17:59",
-   "date": "2026-11-03",
-   "weekday": "화",
-   "pc": "이전 기록",
-   "title": "Update May and June panel photo dashboard",
-   "files": [
-    "drone/index.html",
-    "drone/summary.json"
    ]
   }
  ]

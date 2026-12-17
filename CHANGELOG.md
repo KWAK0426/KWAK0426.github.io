@@ -9,6 +9,11 @@
 | 이전 기록 | 기록 규칙 전 커밋 |
 
 
+## 2026-12-17 (목)
+
+- **15:37** · 연코 · 회차 정사영상 및 수신 자료 표시  
+  `assets/hub.css`, `assets/hub.js`, `index.html` (935512e)
+
 ## 2026-12-03 (목)
 
 - **17:38** · 이전 기록 · Classify satellite center observations as farmland  
