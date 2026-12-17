@@ -11,6 +11,10 @@
 
 ## 2026-12-17 (목)
 
+- **16:24** · 이전 기록 · Summarize rounds and recorded Drive progress  
+  `assets/hub.js`, `index.html` (085fb6f)
+- **16:21** · GitHub 웹 · 영덕·익산 원영상 보유 설명 정정  
+  `assets/hub.js` (6773eb6)
 - **16:21** · 이전 기록 · Update research dashboard layout and tarp progress  
   `assets/hub.css`, `assets/hub.js`, `index.html` (695cc7c)
 - **16:15** · GitHub 웹 · 회차 범례 캐시 갱신  
