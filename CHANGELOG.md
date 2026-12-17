@@ -11,6 +11,8 @@
 
 ## 2026-12-17 (목)
 
+- **15:40** · 연코 · 정사영상 회차 칸 지도 아이콘 표시  
+  `assets/hub.css`, `assets/hub.js`, `index.html` (ffdbd1f)
 - **15:37** · 연코 · 회차 정사영상 및 수신 자료 표시  
   `assets/hub.css`, `assets/hub.js`, `index.html` (935512e)
 

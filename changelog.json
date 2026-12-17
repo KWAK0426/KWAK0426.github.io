@@ -2,6 +2,19 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "ffdbd1f",
+   "time": "2026-12-17 15:40",
+   "date": "2026-12-17",
+   "weekday": "목",
+   "pc": "연코",
+   "title": "정사영상 회차 칸 지도 아이콘 표시",
+   "files": [
+    "assets/hub.css",
+    "assets/hub.js",
+    "index.html"
+   ]
+  },
+  {
    "sha": "935512e",
    "time": "2026-12-17 15:37",
    "date": "2026-12-17",
@@ -346,18 +359,6 @@
    "pc": "이전 기록",
    "title": "Dragonball checklist: order lines by latest release in 전체 view",
    "files": [
-    "dragonball-figures/index.html"
-   ]
-  },
-  {
-   "sha": "73934bd",
-   "time": "2026-11-04 22:24",
-   "date": "2026-11-04",
-   "weekday": "수",
-   "pc": "이전 기록",
-   "title": "Add dragonball figure checklist (read-only public page)",
-   "files": [
-    "dragonball-figures/catalog.json",
     "dragonball-figures/index.html"
    ]
   }
