@@ -230,17 +230,27 @@ const SKY_ROUNDS = { '2026-07-13': 5, '2026-07-14': 6, '2026-07-31': 6, '2026-08
 const BACKUP_NOTES = { '2026-07-14': '날짜별 분할 압축파일 수신 확인 · 회차별 대응은 확인 중', '2026-07-31': '날짜별 분할 압축파일 수신 확인 · 회차별 대응은 확인 중', '2026-08-26': '1·3차 자료 수신 · 2·4·5·6차는 기상 문제로 자료 미수신 (사용자 확인) · 수신 여부는 다른 회차의 기상 상태를 뜻하지 않음' };
 // 2026-12-17 연구실 저장 산출물 대조. 개수는 TIFF 파일 수이며 회차 전체 완결성과 품질은 별도다.
 const TARP_PROCESSING = {
-  '2026-07-16#2': { radiance: 8680 },
-  '2026-07-31#1': { radiance: 6990 },
-  '2026-07-31#2': { radiance: 7670, reflectance: 'partial', note: 'ELC TIFF 4,660개 확인. 기존 결과 오류 및 수정본 재검증 필요.' },
-  '2026-07-31#3': { radiance: 7310 },
-  '2026-07-31#4': { radiance: 5750 },
-  '2026-07-31#5': { radiance: 7960 },
+  '2026-06-30#1': { radiance: 7680 },
+  '2026-06-30#2': { radiance: 8340, radianceRunComplete: true },
+  '2026-07-16#1': { radiance: 5890, radianceRunComplete: true },
+  '2026-07-16#2': { radiance: 8680, radianceRunComplete: true },
+  '2026-07-16#3': { radiance: 9070, radianceRunComplete: true },
+  '2026-07-31#1': { radiance: 6990, radianceRunComplete: true },
+  '2026-07-31#2': { radiance: 7670, radianceRunComplete: true, reflectance: 'partial', note: 'ELC TIFF 4,660개 확인. 기존 결과 오류 및 수정본 재검증 필요.' },
+  '2026-07-31#3': { radiance: 7310, radianceRunComplete: true },
+  '2026-07-31#4': { radiance: 5750, radianceRunComplete: true },
+  '2026-07-31#5': { radiance: 7960, radianceRunComplete: true },
   '2026-08-24#2': { radiance: 3235 },
-  '2026-09-08#1': { radiance: 7110 },
-  '2026-09-08#2': { radiance: 7370, reflectance: 'partial', note: '별도 6밴드 반사도 산출물 확인. 통합 실행 중단·실패 기록, 전체 완료 미확인.' },
-  '2026-09-08#3': { radiance: 7330, reflectance: 'partial', note: 'ELC 적용 완료 기록과 반사도 TIFF 5,068개 확인. 회차 전체 완결성과 품질 미확인.' },
-  '2026-09-08#4': { radiance: 6240 },
+  '2026-09-08#1': { radiance: 7110, radianceRunComplete: true },
+  '2026-09-08#2': { radiance: 7370, radianceRunComplete: true, reflectance: 'partial', note: '별도 6밴드 반사도 산출물 확인. 통합 실행 중단·실패 기록, 전체 완료 미확인.' },
+  '2026-09-08#3': { radiance: 7330, radianceRunComplete: true, reflectance: 'partial', note: 'ELC 적용 완료 기록과 반사도 TIFF 5,068개 확인. 회차 전체 완결성과 품질 미확인.' },
+  '2026-09-08#4': { radiance: 6240, radianceRunComplete: true },
+  '2026-09-21#3': { radiance: 8950, radianceRunComplete: true, note: '센서 A·B 각각 4,475개 처리 완료 기록. 물리 파장과 반사도 정확도는 별도 검증.' },
+  '2026-09-21#4': { radiance: 8680, radianceRunComplete: true, note: '센서 A·B 각각 4,340개 처리 완료 기록. 물리 파장과 반사도 정확도는 별도 검증.' },
+  '2026-09-23#1': { radiance: 6330, radianceRunComplete: true },
+  '2026-09-23#2': { radiance: 6570, radianceRunComplete: true },
+  '2026-09-23#3': { radiance: 6960, radianceRunComplete: true },
+  '2026-10-07#1': { radiance: 7070, radianceRunComplete: true },
 };
 const TARP_STATE = { present: '타프 Photos 있음', notmade: '미생성 (확인됨)', unknown: '미확인' };
 const srcLabel = (k) => (k ? ` (${+k.slice(0, 2)}/${+k.slice(2)} 기록)` : '');
@@ -269,7 +279,7 @@ function tarpTip(r) {
   const t = r.tarp;
   const p = TARP_PROCESSING[`${r.date}#${r.round}`] || {};
   const lines = [
-    p.radiance ? `방사보정: TIFF ${num(p.radiance)}개 확인 · 전체 완료 여부 미확인` : '방사보정: 미확인',
+    p.radiance ? `방사보정: TIFF ${num(p.radiance)}개 확인 · ${p.radianceRunComplete ? '선택한 처리 대상 완료 기록 (실패 0) · 대상 밖 영상 별도 확인' : '전체 완료 여부 미확인'}` : '방사보정: 미확인',
     p.reflectance === 'complete' ? '타프 반사도: 전체 생성 확인' : p.reflectance === 'partial' ? '타프 반사도: 일부 산출물 확인 · 전체 완료 및 품질 미확인' : '타프 반사도: 미확인',
     p.ortho === true ? '타프 정사영상: 확인' : '타프 정사영상: 미확인',
     '대조: 2026-12-17 · 파일 존재와 반사도 정확도 검증은 별개',
