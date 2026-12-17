@@ -132,11 +132,12 @@ async function loadDrone() {
 
 function renderDrone(s) {
   const t = s.totals;
-  const drive = s.drive.entries ? `${s.drive.confirmed}/${s.drive.entries}` : '업로드 전';
+  const recorded = s.rounds.filter((r) => r.drive?.length);
+  const confirmed = recorded.filter((r) => r.drive.some((d) => ['확인', '확인됨', '업로드 완료', 'confirmed', 'uploaded'].includes(d.status))).length;
+  const drive = recorded.length ? Math.round(confirmed / t.rounds * 100) : '—';
   $('#drone-tiles').innerHTML = [
     tile('관측 회차', t.rounds, '회차', `${s.dates.length}개 날짜 · 사용자 확정`, 'hero-tile'),
-    tile('Photos', num(t.photos_total ?? t.photo_candidates), '장', '회차 기준 폴더 · 보정 완료 수량 아님'),
-    tile('구글 드라이브', drive, '', 'DEM·모자이크·GPS·분석 결과', '', !s.drive.entries),
+    tile('구글 드라이브', drive, '%', recorded.length ? `현황판 확인 ${confirmed}/${t.rounds}회차` : `${t.rounds}회차 기준 · 업로드 기록 미확인`),
   ].join('');
   const STATUS_PARTS = [['complete', '3종 있음', 'Photos·DEM·GPS'], ['partial', '일부 있음', '누락 자료 확인'], ['empty', '자료 미확인', '0개·없음 아님']];
   $('#status-total').textContent = `패널 반사도 기준 · ${t.rounds}회차`;
