@@ -11,6 +11,10 @@
 
 ## 2026-12-17 (목)
 
+- **16:15** · GitHub 웹 · 회차 범례 캐시 갱신  
+  `index.html` (b5b8c9b)
+- **16:11** · GitHub 웹 · 회차 없는 자리 테두리 제거  
+  `assets/hub.css`, `assets/hub.js`, `index.html` (9fc9c1d)
 - **16:10** · 이전 기록 · Mark radiometric status with triangle  
   `assets/hub.js`, `index.html` (0ea5491)
 - **16:07** · GitHub 웹 · 위성센터 원영상 및 미수신 칸 구분  

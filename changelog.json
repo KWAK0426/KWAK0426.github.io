@@ -2,6 +2,30 @@
  "format": "hub-changelog-v1",
  "entries": [
   {
+   "sha": "b5b8c9b",
+   "time": "2026-12-17 16:15",
+   "date": "2026-12-17",
+   "weekday": "목",
+   "pc": "GitHub 웹",
+   "title": "회차 범례 캐시 갱신",
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "sha": "9fc9c1d",
+   "time": "2026-12-17 16:11",
+   "date": "2026-12-17",
+   "weekday": "목",
+   "pc": "GitHub 웹",
+   "title": "회차 없는 자리 테두리 제거",
+   "files": [
+    "assets/hub.css",
+    "assets/hub.js",
+    "index.html"
+   ]
+  },
+  {
    "sha": "0ea5491",
    "time": "2026-12-17 16:10",
    "date": "2026-12-17",
@@ -338,28 +362,6 @@
    "weekday": "목",
    "pc": "이전 기록",
    "title": "Assign Yeongdeok observations to agricultural satellite center",
-   "files": [
-    "drone/index.html"
-   ]
-  },
-  {
-   "sha": "4d74251",
-   "time": "2026-12-03 12:36",
-   "date": "2026-12-03",
-   "weekday": "목",
-   "pc": "이전 기록",
-   "title": "Add satellite center observer filter option",
-   "files": [
-    "drone/index.html"
-   ]
-  },
-  {
-   "sha": "474eaf1",
-   "time": "2026-12-03 12:35",
-   "date": "2026-12-03",
-   "weekday": "목",
-   "pc": "이전 기록",
-   "title": "Update drone dashboard filters and verified photo inventories",
    "files": [
     "drone/index.html"
    ]
