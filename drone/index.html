@@ -38,7 +38,7 @@ main{max-width:1536px;margin:auto;padding:24px 32px 36px}.metrics{display:grid;g
 </style>
 <div aria-label="관측 대상 선택" class="habitat-toolbar" role="group">
 <label for="observer-filter">관측자<select id="observer-filter"><option value="all">전체 관측자</option><option value="부산대">부산대</option><option value="농업위성센터">농업위성센터</option><option value="미확인">미확인</option></select></label><label for="cover-filter">피복<select id="cover-filter">
-<option value="all">전체 피복</option><option selected="" value="farmland">1. 농지</option><option value="upland">2. 밭</option><option value="forest">3. 산림</option><option value="bare">4. 나지</option><option value="tidal">5. 갯벌</option><option value="coast">6. 연안</option><option value="other">7. 기타</option><option value="unknown">피복 미확인</option>
+<option value="all">전체 피복</option><option selected="" value="farmland">1. 농지</option><option value="upland">2. 밭</option><option value="forest">3. 산림</option><option value="bare">4. 나지</option><option value="unknown">피복 미확인</option>
 </select></label>
 <label for="site-filter">장소<select id="site-filter"><option value="all">전체 장소</option></select></label>
 </div>
@@ -564,7 +564,7 @@ observerFilter.addEventListener('change',()=>refreshChoices());
 siteFilter.addEventListener('change',()=>refreshChoices(siteFilter.value));
 const requested=new URLSearchParams(location.hash.slice(1));
 const requestedCover=requested.get('cover');
-coverFilter.value=Object.hasOwn(coverLabels,requestedCover)?requestedCover:'farmland';
+coverFilter.value=[...coverFilter.options].some(o=>o.value===requestedCover)?requestedCover:'farmland';
 const requestedObserver=requested.get('observer');
 observerFilter.value=[...observerFilter.options].some(o=>o.value===requestedObserver)?requestedObserver:(coverFilter.value==='farmland'?'부산대':'all');
 refreshChoices(requested.get('site')||(coverFilter.value==='farmland'&&observerFilter.value==='부산대'?'부산 강서구 논':'all'));
